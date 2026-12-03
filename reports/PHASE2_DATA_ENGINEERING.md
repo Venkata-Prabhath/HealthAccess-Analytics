@@ -7,6 +7,7 @@
 - Added reusable utilities for header cleanup, conservative state/district name normalization, explicit date/FY label normalization, recognized missing-value handling, strict numeric conversion, duplicate/key profiling, and guarded integration.
 - Processed 35 CSV inputs into cleaned, typed CSV outputs while preserving source columns and adding standardized geography/period columns where available. Blank/`NA`/`N/A`/`NULL` values are normalized to missing; literal zero and `*` remain unchanged.
 - Converted the five wide HMIS HTML reports to tidy long-form outputs with geography, level, indicator ID/name, source reporting-period label, raw value, numeric value when parseable, parse status, and report status date. The year labels remain historical; FY labels are not expanded into fabricated observation windows.
+- A follow-up QA review confirmed the statewide HMIS tables contain 32 district rows plus a separate state aggregate. Aggregate classification now follows the source's leading underscore marker, so Vellore remains a district in the statewide table.
 - Wrote ingestion, dataset manifest, and data quality logs. Duplicate rows are measured and retained; no source rows were removed.
 
 ## Outputs
@@ -23,7 +24,7 @@
 - Pipeline command: `python -m src.preprocessing.pipeline`.
 - Sources discovered: 42. Structured files processed: 40 (35 CSV and 5 HMIS HTML tables). Processed outputs: 40. Quality log and manifest each contain 40 records; ingestion log contains 42.
 - HMIS long-form output rows: `ALL.xls` 13,068; `ALL (1).xls` 11,880; `Child Health.xls` 3,498; `Maternal Health.xls` 3,696; `Other.xls` 2,376.
-- Each HMIS output has zero blank indicator labels and zero duplicate rows for `(geography_raw, indicator_id, reporting_period_raw)`. Indicator IDs preserve source column order and distinguish any repeated labels.
+- Each HMIS output has zero blank indicator labels and zero duplicate rows for `(geography_raw, indicator_id, reporting_period_raw)`. Indicator IDs preserve source column order and distinguish any repeated labels. The statewide reports each contain 32 district labels plus the state aggregate; the Vellore extract contains its district aggregate and 29 subdistrict/urban-local-body labels.
 - Tamil Nadu hospital-directory subset remains 2,399 rows across the audited 31 district labels; the cleaning pipeline preserves the raw category and count fields and does not infer government status from zero-coded values.
 - All 42 source copies in `data/raw/` were created without overwriting existing targets. Source hashes are captured during pipeline runs.
 - No cross-dataset analytical joins were performed. The integration utility blocks merges unless geography, reporting period, facility definition, aggregation level and key uniqueness are explicitly verified.

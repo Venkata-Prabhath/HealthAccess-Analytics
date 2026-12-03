@@ -142,13 +142,15 @@ def parse_hmis_html(path: Path, info: dict[str, Any], interim: Path, processed: 
         place_raw = str(row.iloc[1]).strip()
         if not place_raw:
             continue
-        is_aggregate = place_raw.lstrip("_").strip().casefold() in {"tamil nadu", "vellore"}
+        # SAS uses a leading underscore for its summary row. A plain "Vellore"
+        # is a district label in the statewide HMIS extract and must stay a district.
+        is_aggregate = place_raw.startswith("_")
         if path.name == "ALL (1).xls":
             level = "district_aggregate" if is_aggregate else "block_or_urban_local_body"
-            place_std = normalize_place(place_raw)
+            place_std = normalize_district(place_raw) if is_aggregate else normalize_place(place_raw)
         else:
             level = "state_aggregate" if is_aggregate else "district"
-            place_std = normalize_place(place_raw)
+            place_std = normalize_state(place_raw.lstrip("_")) if is_aggregate else normalize_district(place_raw)
         for metric_idx in range(metric_width):
             value_idx = metric_idx + 2
             if value_idx >= width:

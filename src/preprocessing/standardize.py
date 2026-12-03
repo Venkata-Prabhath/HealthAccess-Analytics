@@ -20,10 +20,16 @@ STATE_ALIASES = {
 
 DISTRICT_ALIASES = {
     "tuticorin": "Thoothukudi",
+    "toothukudi": "Thoothukudi",
+    "toothukudi district": "Thoothukudi",
     "thoothukudi district": "Thoothukudi",
     "nilgiris": "The Nilgiris",
     "the nilgiris district": "The Nilgiris",
     "tiruchirapalli": "Tiruchirappalli",
+    "kancheepuram": "Kanchipuram",
+    "thiruvallur": "Tiruvallur",
+    "thiruvarur": "Tiruvarur",
+    "tiruvanamalai": "Tiruvannamalai",
 }
 
 MISSING_TOKENS = {"", "NA", "N/A", "NULL"}
