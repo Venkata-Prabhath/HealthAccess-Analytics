@@ -1,27 +1,27 @@
 ﻿domain,indicator,year,state_count,state_median,state_min,state_max,source_file
-Facilities,Sub Centres,2017,37,2950.0,10.0,156231.0,Comparative_Statement_12.csv
-Facilities,Sub Centres,2018,37,2950.0,12.0,158417.0,Comparative_Statement_12.csv
-Facilities,PHCs,2017,37,432.0,3.0,25650.0,Comparative_Statement_12.csv
-Facilities,PHCs,2018,37,432.0,0.0,25743.0,Comparative_Statement_12.csv
-Facilities,CHCs,2017,37,112.0,0.0,5624.0,Comparative_Statement_12.csv
-Facilities,CHCs,2018,37,91.0,0.0,5624.0,Comparative_Statement_12.csv
-Workforce in position,ANM at Sub Centre & PHC,2017,37,4737.0,33.0,220707.0,Comparative_Statement_14.csv
-Workforce in position,ANM at Sub Centre & PHC,2018,37,4525.0,33.0,219326.0,Comparative_Statement_14.csv
-Workforce in position,Doctors at PHC,2017,37,429.0,3.0,27124.0,Comparative_Statement_14.csv
-Workforce in position,Doctors at PHC,2018,37,480.0,0.0,27567.0,Comparative_Statement_14.csv
-Workforce in position,Specialists at CHC,2017,37,41.0,0.0,4156.0,Comparative_Statement_14.csv
-Workforce in position,Specialists at CHC,2018,37,40.0,0.0,4074.0,Comparative_Statement_14.csv
-Workforce in position,Radiographers at CHC,2017,37,33.0,0.0,2129.0,Comparative_Statement_15.csv
-Workforce in position,Radiographers at CHC,2018,37,18.0,0.0,2128.0,Comparative_Statement_15.csv
-Workforce in position,Pharmacists at PHC & CHC,2017,37,394.0,7.0,25193.0,Comparative_Statement_15.csv
-Workforce in position,Pharmacists at PHC & CHC,2018,37,378.0,0.0,28680.0,Comparative_Statement_15.csv
-Workforce in position,Lab Technicians at PHC & CHC,2017,37,365.0,4.0,18952.0,Comparative_Statement_15.csv
-Workforce in position,Lab Technicians at PHC & CHC,2018,37,356.0,0.0,19434.0,Comparative_Statement_15.csv
-Workforce in position,Nursing Staff at PHCs & CHCs,2017,37,1142.0,7.0,70738.0,Comparative_Statement_15.csv
-Workforce in position,Nursing Staff at PHCs & CHCs,2018,37,1211.0,0.0,84567.0,Comparative_Statement_15.csv
-Rural population coverage proxy,Average Rural Population (Census 2011) covered by a - Sub Centre,2011,37,3968.0,1010.0,34920.0,Health_Familiar_Statistics_2018_Table_43.csv
-Rural population coverage proxy,Average Rural Population (Census 2011) covered by a - PHC,2011,36,24755.0,3535.0,84077.0,Health_Familiar_Statistics_2018_Table_43.csv
-Rural population coverage proxy,Average Rural Population (Census 2011) covered by a - CHC,2011,35,114862.0,4714.0,615610.0,Health_Familiar_Statistics_2018_Table_43.csv
-Rural radial distance proxy,Average Radial Distance (Kms) covered by a - Sub Centre,2018,36,2.51,0.29,4.87,Health_Familiar_Statistics_2018_Table_44.csv
-Rural radial distance proxy,Average Radial Distance (Kms) covered by a - PHC,2018,35,6.04,0.8,10.85,Health_Familiar_Statistics_2018_Table_44.csv
-Rural radial distance proxy,Average Radial Distance (Kms) covered by a - CHC,2018,34,12.93,0.92,30.05,Health_Familiar_Statistics_2018_Table_44.csv
+Facilities,Sub Centres,2017,36,2769.5,10.0,20521.0,Comparative_Statement_12.csv
+Facilities,Sub Centres,2018,36,2769.5,12.0,20521.0,Comparative_Statement_12.csv
+Facilities,PHCs,2017,36,399.0,3.0,3621.0,Comparative_Statement_12.csv
+Facilities,PHCs,2018,36,400.0,0.0,3621.0,Comparative_Statement_12.csv
+Facilities,CHCs,2017,36,100.5,0.0,822.0,Comparative_Statement_12.csv
+Facilities,CHCs,2018,36,91.0,0.0,822.0,Comparative_Statement_12.csv
+Workforce in position,ANM at Sub Centre & PHC,2017,36,4584.5,33.0,31716.0,Comparative_Statement_14.csv
+Workforce in position,ANM at Sub Centre & PHC,2018,36,4449.5,33.0,25751.0,Comparative_Statement_14.csv
+Workforce in position,Doctors at PHC,2017,36,385.0,3.0,2929.0,Comparative_Statement_14.csv
+Workforce in position,Doctors at PHC,2018,36,419.5,0.0,2929.0,Comparative_Statement_14.csv
+Workforce in position,Specialists at CHC,2017,36,40.5,0.0,508.0,Comparative_Statement_14.csv
+Workforce in position,Specialists at CHC,2018,36,34.5,0.0,565.0,Comparative_Statement_14.csv
+Workforce in position,Radiographers at CHC,2017,36,27.0,0.0,210.0,Comparative_Statement_15.csv
+Workforce in position,Radiographers at CHC,2018,36,18.0,0.0,261.0,Comparative_Statement_15.csv
+Workforce in position,Pharmacists at PHC & CHC,2017,36,350.5,7.0,2883.0,Comparative_Statement_15.csv
+Workforce in position,Pharmacists at PHC & CHC,2018,36,332.5,0.0,4717.0,Comparative_Statement_15.csv
+Workforce in position,Lab Technicians at PHC & CHC,2017,36,307.5,4.0,1996.0,Comparative_Statement_15.csv
+Workforce in position,Lab Technicians at PHC & CHC,2018,36,310.0,0.0,2091.0,Comparative_Statement_15.csv
+Workforce in position,Nursing Staff at PHCs & CHCs,2017,36,1139.0,7.0,9311.0,Comparative_Statement_15.csv
+Workforce in position,Nursing Staff at PHCs & CHCs,2018,36,1196.5,0.0,20546.0,Comparative_Statement_15.csv
+Rural population coverage proxy,Average Rural Population (Census 2011) covered by a - Sub Centre,2011,36,3889.0,1010.0,34920.0,Health_Familiar_Statistics_2018_Table_43.csv
+Rural population coverage proxy,Average Rural Population (Census 2011) covered by a - PHC,2011,35,24726.0,3535.0,84077.0,Health_Familiar_Statistics_2018_Table_43.csv
+Rural population coverage proxy,Average Rural Population (Census 2011) covered by a - CHC,2011,34,111645.5,4714.0,615610.0,Health_Familiar_Statistics_2018_Table_43.csv
+Rural radial distance proxy,Average Radial Distance (Kms) covered by a - Sub Centre,2018,35,2.52,0.29,4.87,Health_Familiar_Statistics_2018_Table_44.csv
+Rural radial distance proxy,Average Radial Distance (Kms) covered by a - PHC,2018,34,5.785,0.8,10.85,Health_Familiar_Statistics_2018_Table_44.csv
+Rural radial distance proxy,Average Radial Distance (Kms) covered by a - CHC,2018,33,12.93,0.92,30.05,Health_Familiar_Statistics_2018_Table_44.csv

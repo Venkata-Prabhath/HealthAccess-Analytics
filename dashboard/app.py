@@ -185,6 +185,7 @@ def workforce() -> None:
         frame = load_csv(name)
         if not frame.empty and "state_standardized" in frame:
             state_values = frame["state_standardized"].replace("", pd.NA).dropna().tolist()
+            state_values = [value for value in state_values if not value.strip().casefold().startswith("all india")]
             state_options = sorted(set(state_options) | set(state_values))
     state = st.selectbox("Select state/UT", state_options, index=state_options.index("Tamil Nadu"))
     records = []
@@ -217,7 +218,9 @@ def workforce() -> None:
                      labels={"role": "Role and facility scope", "value": "Staff in position", "year": "Reference year"})
         fig.update_layout(xaxis_tickangle=-25)
         st.plotly_chart(fig, use_container_width=True)
-        st.dataframe(data.pivot(index="role", columns="year", values="value").reset_index(), use_container_width=True, hide_index=True)
+        pivot = data.pivot(index="role", columns="year", values="value").reset_index()
+        pivot.columns = [str(column) for column in pivot.columns]
+        st.dataframe(pivot, use_container_width=True, hide_index=True)
     shortages_path = REPORTS / "gap_analysis" / "state_workforce_shortage_measures.csv"
     if shortages_path.exists():
         shortage = pd.read_csv(shortages_path, dtype="string", keep_default_na=False)

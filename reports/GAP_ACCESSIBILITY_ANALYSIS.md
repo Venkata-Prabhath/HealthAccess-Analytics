@@ -38,3 +38,5 @@ RHS Tables 43–45 and 44 provide state-level rural population-per-facility, vil
 If these become available, the provided index method normalizes each selected indicator by min-max within one verified period and geography set, reverses direction for higher-is-better indicators, uses equal weights by default, and leaves any row with a missing essential input unscored. Weights can be supplied explicitly. The result is a relative infrastructure availability gap only, not care quality.
 
 Interactive Plotly facility-capability and state workforce-vacancy charts are in reports/figures/.
+
+The RHS source tables include an All India aggregate row in addition to 36 state/UT rows. The aggregate is retained in exported source-measure tables, excluded from state/UT comparisons and charts, and excluded from the ML state/UT profiles.

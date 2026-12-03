@@ -145,6 +145,8 @@ def write_report(features: pd.DataFrame, workforce: pd.DataFrame) -> None:
         "If these become available, the provided index method normalizes each selected indicator by min-max within one verified period and geography set, reverses direction for higher-is-better indicators, uses equal weights by default, and leaves any row with a missing essential input unscored. Weights can be supplied explicitly. The result is a relative infrastructure availability gap only, not care quality.",
         "",
         "Interactive Plotly facility-capability and state workforce-vacancy charts are in reports/figures/.",
+        "",
+        "The RHS source tables include an All India aggregate row in addition to 36 state/UT rows. The aggregate is retained in exported source-measure tables, excluded from state/UT comparisons and charts, and excluded from the ML state/UT profiles.",
     ]
     (ROOT / "reports" / "GAP_ACCESSIBILITY_ANALYSIS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -166,6 +168,7 @@ def save_charts(features: pd.DataFrame, workforce: pd.DataFrame) -> None:
     fig.write_html(FIGURES / "tn_chc_capabilities_gap_2018.html", include_plotlyjs="cdn")
 
     valid = workforce.dropna(subset=["vacancy_rate_pct_of_sanctioned"]).copy()
+    valid = valid.loc[~valid["state"].astype("string").str.strip().str.casefold().str.startswith("all india", na=False)]
     fig = px.bar(valid, x="vacancy_rate_pct_of_sanctioned", y="state", color="role_and_scope", orientation="h",
                  title="Reported staffing vacancy as a share of sanctioned posts, March 2018",
                  labels={"vacancy_rate_pct_of_sanctioned": "Vacant / sanctioned (%)", "state": "State/UT", "role_and_scope": "Role scope"})
@@ -182,7 +185,7 @@ def main() -> int:
     workforce.to_csv(EDA_DIR / "state_workforce_shortage_measures.csv", index=False, encoding="utf-8-sig")
     save_charts(features, workforce)
     write_report(features, workforce)
-    print(f"Facility condition/capability rows: {len(features)} across {features['geography'].nunique()} state labels")
+    print(f"Facility condition/capability rows: {len(features)} across {features['geography'].nunique()} source labels (36 state/UTs plus aggregate where available)")
     print(f"Tamil Nadu facility measures: {len(tn)}; workforce role/state rows: {len(workforce)}")
     print(f"District index scores produced: 0 (aligned required district inputs absent)")
     print(f"Gap/accessibility figures: {len(list(FIGURES.glob('*gap_2018.html'))) + int((FIGURES / 'state_workforce_vacancy_2018.html').exists())}")

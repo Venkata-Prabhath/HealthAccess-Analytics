@@ -12,9 +12,9 @@ This report summarizes historical source values. It does not rank districts as u
 
 ## Rural coverage proxies
 
-- Average Rural Population (Census 2011) covered by a - Sub Centre: Tamil Nadu reports 4,273; state/UT median 3,968 (Census 2011 rural basis). This is a state estimate, not district coverage or travel time.
-- Average Rural Population (Census 2011) covered by a - PHC: Tamil Nadu reports 26,200; state/UT median 24,755 (Census 2011 rural basis). This is a state estimate, not district coverage or travel time.
-- Average Rural Population (Census 2011) covered by a - CHC: Tamil Nadu reports 96,700; state/UT median 114,862 (Census 2011 rural basis). This is a state estimate, not district coverage or travel time.
+- Average Rural Population (Census 2011) covered by a - Sub Centre: Tamil Nadu reports 4,273; state/UT median 3,889 (Census 2011 rural basis). This is a state estimate, not district coverage or travel time.
+- Average Rural Population (Census 2011) covered by a - PHC: Tamil Nadu reports 26,200; state/UT median 24,726 (Census 2011 rural basis). This is a state estimate, not district coverage or travel time.
+- Average Rural Population (Census 2011) covered by a - CHC: Tamil Nadu reports 96,700; state/UT median 111,646 (Census 2011 rural basis). This is a state estimate, not district coverage or travel time.
 
 ## Historical district HMIS distributions
 

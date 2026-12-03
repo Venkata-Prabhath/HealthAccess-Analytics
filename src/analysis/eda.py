@@ -49,6 +49,7 @@ def state_level_summary() -> tuple[pd.DataFrame, pd.DataFrame]:
     tn_rows: list[dict[str, Any]] = []
     dist_rows: list[dict[str, Any]] = []
     facilities = read_clean("Comparative_Statement_12_clean.csv")
+    facilities_states = facilities.loc[~facilities["state_standardized"].astype("string").str.strip().str.casefold().str.startswith("all india", na=False)]
     tn = facilities.loc[facilities["state_standardized"].eq("Tamil Nadu")].iloc[0]
     facility_specs = [
         ("Sub Centres", "As on March 2017 - Sub Centre", "As on March 2018 - Sub Centre"),
@@ -58,7 +59,7 @@ def state_level_summary() -> tuple[pd.DataFrame, pd.DataFrame]:
     for label, c17, c18 in facility_specs:
         for year, col in ((2017, c17), (2018, c18)):
             tn_rows.append({"domain": "Facilities", "indicator": label, "year": year, "value": pd.to_numeric(tn[col], errors="coerce"), "source_file": "Comparative_Statement_12.csv", "geography": "Tamil Nadu", "period_note": f"As on March {year}"})
-            stats = value_stats(number(facilities[col]))
+            stats = value_stats(number(facilities_states[col]))
             dist_rows.append({"domain": "Facilities", "indicator": label, "year": year, "state_count": stats["n"], "state_median": stats["median"], "state_min": stats["min"], "state_max": stats["max"], "source_file": "Comparative_Statement_12.csv"})
 
     work14 = read_clean("Comparative_Statement_14_clean.csv")
@@ -76,7 +77,8 @@ def state_level_summary() -> tuple[pd.DataFrame, pd.DataFrame]:
         row = frame.loc[frame["state_standardized"].eq("Tamil Nadu")].iloc[0]
         for year, col in ((2017, c17), (2018, c18)):
             tn_rows.append({"domain": "Workforce in position", "indicator": label, "year": year, "value": pd.to_numeric(row[col], errors="coerce"), "source_file": source, "geography": "Tamil Nadu", "period_note": f"In position; March {year}"})
-            stats = value_stats(number(frame[col]))
+            state_rows = frame.loc[~frame["state_standardized"].astype("string").str.strip().str.casefold().str.startswith("all india", na=False)]
+            stats = value_stats(number(state_rows[col]))
             dist_rows.append({"domain": "Workforce in position", "indicator": label, "year": year, "state_count": stats["n"], "state_median": stats["median"], "state_min": stats["min"], "state_max": stats["max"], "source_file": source})
 
     beds = read_clean("govthospitalbeds2013jan_clean.csv")
@@ -92,15 +94,17 @@ def state_level_summary() -> tuple[pd.DataFrame, pd.DataFrame]:
 
     coverage = read_clean("Health_Familiar_Statistics_2018_Table_43_clean.csv")
     access = read_clean("Health_Familiar_Statistics_2018_Table_44_clean.csv")
+    coverage_states = coverage.loc[~coverage["state_standardized"].astype("string").str.strip().str.casefold().str.startswith("all india", na=False)]
+    access_states = access.loc[~access["state_standardized"].astype("string").str.strip().str.casefold().str.startswith("all india", na=False)]
     tn_cov = coverage.loc[coverage["state_standardized"].eq("Tamil Nadu")].iloc[0]
     tn_acc = access.loc[access["state_standardized"].eq("Tamil Nadu")].iloc[0]
     coverage_cols = [c for c in coverage.columns if "Average Rural Population (Census 2011) covered by a -" in c]
     for col in coverage_cols:
-        stats = value_stats(number(coverage[col]))
+        stats = value_stats(number(coverage_states[col]))
         tn_rows.append({"domain": "Rural population coverage proxy", "indicator": col, "year": 2011, "value": pd.to_numeric(tn_cov[col], errors="coerce"), "source_file": "Health_Familiar_Statistics_2018_Table_43.csv", "geography": "Tamil Nadu", "period_note": "Rural population coverage based on Census 2011; state-level estimate"})
         dist_rows.append({"domain": "Rural population coverage proxy", "indicator": col, "year": 2011, "state_count": stats["n"], "state_median": stats["median"], "state_min": stats["min"], "state_max": stats["max"], "source_file": "Health_Familiar_Statistics_2018_Table_43.csv"})
     for col in [c for c in access.columns if "Average Radial Distance" in c]:
-        stats = value_stats(number(access[col]))
+        stats = value_stats(number(access_states[col]))
         tn_rows.append({"domain": "Rural radial distance proxy", "indicator": col, "year": 2018, "value": pd.to_numeric(tn_acc[col], errors="coerce"), "source_file": "Health_Familiar_Statistics_2018_Table_44.csv", "geography": "Tamil Nadu", "period_note": "State-level RHS estimate; not GIS travel distance"})
         dist_rows.append({"domain": "Rural radial distance proxy", "indicator": col, "year": 2018, "state_count": stats["n"], "state_median": stats["median"], "state_min": stats["min"], "state_max": stats["max"], "source_file": "Health_Familiar_Statistics_2018_Table_44.csv"})
     return pd.DataFrame(tn_rows), pd.DataFrame(dist_rows)
