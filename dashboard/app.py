@@ -13,7 +13,7 @@ REPORTS = ROOT / "reports"
 
 st.set_page_config(
     page_title="HealthAccess Analytics",
-    page_icon="🏥",
+    page_icon="\u2764\ufe0f",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -33,6 +33,63 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+
+
+px.defaults.template = "plotly_dark"
+px.defaults.color_discrete_sequence = ["#23d6c5", "#39a8ff", "#b28cff", "#ffc46b", "#ff7893"]
+
+st.markdown(
+    """
+    <style>
+    :root { color-scheme: dark; }
+    .stApp { background: radial-gradient(ellipse at 75% -15%, #123954 0%, #091b2b 38%, #06121e 78%); color: #e8f2fa; }
+    [data-testid="stHeader"] { background: rgba(5,17,29,.9); }
+    .block-container { padding-top: .8rem; padding-bottom: 2.5rem; max-width: 1600px; }
+    [data-testid="stSidebar"] { background: linear-gradient(180deg,#0c1d2d 0%,#081523 100%); border-right: 1px solid #17354a; }
+    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p { color: #a9bfd0; }
+    [data-testid="stSidebar"] [role="radiogroup"] label { border-radius: 10px; padding: .36rem .55rem; transition: background .2s ease, color .2s ease; }
+    [data-testid="stSidebar"] [role="radiogroup"] label:hover { background: #123347; color: #fff; }
+    [data-testid="stMetric"] { background: linear-gradient(145deg,rgba(17,53,73,.92),rgba(10,31,47,.96)); border: 1px solid #1b6171; padding: 1rem; border-radius: 14px; box-shadow: 0 8px 26px rgba(0,0,0,.16); }
+    [data-testid="stMetricLabel"] { color: #afc7d8; }
+    [data-testid="stMetricValue"] { color: #f4fbff; }
+    [data-testid="stPlotlyChart"] { background: rgba(10,29,45,.74); border: 1px solid #1c435a; border-radius: 14px; padding: .25rem; }
+    [data-testid="stDataFrame"] { border: 1px solid #1c435a; border-radius: 12px; overflow: hidden; }
+    h1, h2, h3 { color: #edf7ff !important; letter-spacing: -.025em; }
+    [data-testid="stCaptionContainer"] { color: #9db4c6; }
+    .brandbar { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.8rem 1.15rem; margin:0 0 1.15rem; border:1px solid #1c5668; border-radius:16px; background:linear-gradient(105deg,rgba(8,30,48,.97),rgba(11,54,72,.92)); box-shadow:0 10px 32px rgba(0,0,0,.22); }
+    .brand-lockup { display:flex; align-items:center; gap:.8rem; min-width:0; }
+    .brand-heart { position:relative; display:inline-flex; width:2.65rem; height:2.65rem; flex:0 0 2.65rem; align-items:center; justify-content:center; font-size:2.3rem; line-height:1; filter:drop-shadow(0 0 8px rgba(255,64,91,.35)); }
+    .brand-heart b { position:absolute; left:50%; top:48%; transform:translate(-50%,-50%); color:white; font:bold 1rem/1 Arial,sans-serif; text-shadow:0 1px 2px #ad1831; }
+    .brand-title { display:flex; align-items:baseline; gap:.48rem; flex-wrap:wrap; font-size:clamp(1.3rem,2.6vw,2rem); font-weight:800; letter-spacing:-.04em; color:#f6fbff; }
+    .brand-access { display:inline-flex; color:#23d6c5; }
+    .brand-access span { display:inline-block; opacity:0; transform:translateY(8px); animation:accessReveal 3.9s ease-in-out infinite; animation-delay:calc(var(--i) * .13s); }
+    @keyframes accessReveal { 0% { opacity:0; transform:translateY(8px); } 8%,20%,100% { opacity:1; transform:translateY(0); } }
+    .brand-analytics { color:#32d2a3; }
+    .brand-subtitle { margin-top:.1rem; color:#a9c1d1; font-size:.83rem; }
+    .brand-location { flex:0 0 auto; color:#d9f8f1; background:#123d4b; border:1px solid #236476; border-radius:999px; padding:.48rem .78rem; font-size:.82rem; }
+    .hero { background:linear-gradient(115deg,rgba(11,47,67,.96),rgba(12,74,79,.82)); color:white; padding:1.35rem 1.55rem; border:1px solid #247a7c; border-radius:16px; margin-bottom:1rem; box-shadow:0 12px 30px rgba(0,0,0,.18); }
+    .hero h1 { margin:0; font-size:2rem; color:white; }
+    .hero p { margin:.45rem 0 0 0; color:#d0e8ed; }
+    .note { background:#302b1c; color:#fff0c8; border:1px solid #8b7134; border-left:4px solid #e3b64f; padding:.8rem 1rem; border-radius:10px; }
+    .developer-credit { position:fixed; bottom:1.1rem; left:1rem; width:calc(var(--sidebar-width, 21rem) - 2rem); padding:.85rem 1rem; border:1px solid #1d4d60; border-radius:12px; background:rgba(8,26,40,.96); color:#98afbf; font-size:.8rem; z-index:999; box-shadow:0 8px 22px rgba(0,0,0,.24); }
+    .developer-credit strong { color:#30e1b0; letter-spacing:.12em; text-shadow:0 0 12px rgba(48,225,176,.34); }
+    @media (max-width:700px) { .brandbar { align-items:flex-start; padding:.7rem; } .brand-location { display:none; } .brand-heart { width:2.1rem;height:2.1rem;flex-basis:2.1rem;font-size:1.9rem; } }
+    @media (prefers-reduced-motion:reduce) { .brand-access span { animation:none; opacity:1; transform:none; } * { scroll-behavior:auto !important; } }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+
+def brand_header() -> None:
+    access = "".join(f'<span style="--i:{i}">{letter}</span>' for i, letter in enumerate("ACCESS"))
+    st.markdown(
+        f'<div class="brandbar"><div class="brand-lockup"><span class="brand-heart" aria-label="red heart with a plus sign">❤️<b>+</b></span>'
+        f'<div><div class="brand-title"><span>HEALTH</span><span class="brand-access">{access}</span><span class="brand-analytics">ANALYTICS</span></div>'
+        '<div class="brand-subtitle">Government Healthcare Infrastructure &amp; Service Gap Analysis</div></div></div>'
+        '<div class="brand-location">⌖ &nbsp;Tamil Nadu, India</div></div>',
+        unsafe_allow_html=True,
+    )
 
 
 @st.cache_data(show_spinner=False)
@@ -94,7 +151,7 @@ def read_hmis_sources() -> pd.DataFrame:
 
 def overview() -> None:
     st.markdown(
-        '<div class="hero"><h1>HealthAccess Analytics</h1><p>Government healthcare infrastructure, staffing and service activity • Tamil Nadu focus</p></div>',
+        '<div class="hero"><h1>Healthcare Access at a Glance</h1><p>Explore government healthcare infrastructure, workforce, rural access indicators and reported service activity across Tamil Nadu.</p></div>',
         unsafe_allow_html=True,
     )
     st.markdown('<div class="note"><b>Historical data:</b> the dashboard reports source vintages, not current service conditions. District HMIS activity counts are not adjusted for population.</div>', unsafe_allow_html=True)
@@ -349,7 +406,8 @@ def sources_methodology() -> None:
 
 
 def main() -> None:
-    st.sidebar.title("HealthAccess")
+    brand_header()
+    st.sidebar.markdown('<div style="font-size:1.05rem;font-weight:750;color:#eaf6ff;">Explore the dashboard</div>', unsafe_allow_html=True)
     st.sidebar.caption("Tamil Nadu • source-vintage aware")
     pages = [
         "Overview", "District analysis", "Infrastructure", "Workforce",
@@ -357,6 +415,7 @@ def main() -> None:
     ]
     page = st.sidebar.radio("Sections", pages, label_visibility="collapsed")
     st.sidebar.divider()
+    st.sidebar.markdown('<div class="developer-credit">DEVELOPED BY<br><strong>PRABHATH</strong></div>', unsafe_allow_html=True)
     st.sidebar.caption("Historical snapshots • no current-condition claims")
     hmis = read_hmis_sources()
     try:
