@@ -1,0 +1,43 @@
+﻿source_file,status,details
+ALL (1).xls,processed_as_html_HMIS,"1 table(s); headings=SAS Output; Performance of Key HMIS Indicators for Vellore; Financial Year: 2019-20; Provisional Figures for the Period April to September; These indicators are under compilation (83,84,85,86,197,198); Updated On Weekly Basis; Status As On: 09 Oct 2020, 2:14 PM"
+ALL.xls,processed_as_html_HMIS,"1 table(s); headings=SAS Output; Performance of Key HMIS Indicators for Tamil Nadu; Financial Year: 2019-20; Provisional Figures for the Period April to September; These indicators are under compilation (83,84,85,86,197,198); Updated On Weekly Basis; Status As On: 06 Nov 2020, 2:00 PM"
+Child Health.xls,processed_as_html_HMIS,"1 table(s); headings=SAS Output; Performance of Key HMIS Indicators for Tamil Nadu; Financial Year: 2019-20; Provisional Figures for the Period April to September; Updated On Weekly Basis; Status As On: 06 Nov 2020, 2:00 PM"
+Comparative_Statement_11.csv,processed,CSV parsed and validated
+Comparative_Statement_12.csv,processed,CSV parsed and validated
+Comparative_Statement_13.csv,processed,CSV parsed and validated
+Comparative_Statement_14.csv,processed,CSV parsed and validated
+Comparative_Statement_15.csv,processed,CSV parsed and validated
+Comparative_Statement_2.csv,processed,CSV parsed and validated
+Comparative_Statement_4.csv,processed,CSV parsed and validated
+Comparative_Statement_6.csv,processed,CSV parsed and validated
+Comparative_Statement_8.csv,processed,CSV parsed and validated
+govthospitalbeds2013jan.csv,processed,CSV parsed and validated
+Health_Familiar_Statistics_2018_Table_13.csv,processed,CSV parsed and validated
+Health_Familiar_Statistics_2018_Table_17.csv,processed,CSV parsed and validated
+Health_Familiar_Statistics_2018_Table_19.csv,processed,CSV parsed and validated
+Health_Familiar_Statistics_2018_Table_23.csv,processed,CSV parsed and validated
+Health_Familiar_Statistics_2018_Table_23B.csv,processed,CSV parsed and validated
+Health_Familiar_Statistics_2018_Table_28.csv,processed,CSV parsed and validated
+Health_Familiar_Statistics_2018_Table_32.csv,processed,CSV parsed and validated
+Health_Familiar_Statistics_2018_Table_34.csv,processed,CSV parsed and validated
+Health_Familiar_Statistics_2018_Table_35A.csv,processed,CSV parsed and validated
+Health_Familiar_Statistics_2018_Table_35B.csv,processed,CSV parsed and validated
+Health_Familiar_Statistics_2018_Table_36A.csv,processed,CSV parsed and validated
+Health_Familiar_Statistics_2018_Table_36C.csv,processed,CSV parsed and validated
+Health_Familiar_Statistics_2018_Table_37A.csv,processed,CSV parsed and validated
+Health_Familiar_Statistics_2018_Table_37B.csv,processed,CSV parsed and validated
+Health_Familiar_Statistics_2018_Table_40.csv,processed,CSV parsed and validated
+Health_Familiar_Statistics_2018_Table_41.csv,processed,CSV parsed and validated
+Health_Familiar_Statistics_2018_Table_42.csv,processed,CSV parsed and validated
+Health_Familiar_Statistics_2018_Table_43.csv,processed,CSV parsed and validated
+Health_Familiar_Statistics_2018_Table_44.csv,processed,CSV parsed and validated
+Health_Familiar_Statistics_2018_Table_45.csv,processed,CSV parsed and validated
+Health_Familiar_Statistics_2018_Table_47.csv,processed,CSV parsed and validated
+Health_Familiar_Statistics_2018_Table_49.csv,processed,CSV parsed and validated
+Health_Familiar_Statistics_2018_Table_52.csv,processed,CSV parsed and validated
+Health_Familiar_Statistics_2018_Table_53.csv,processed,CSV parsed and validated
+hospital_directory.csv,processed,CSV parsed and validated
+Maternal Health.xls,processed_as_html_HMIS,"1 table(s); headings=SAS Output; Performance of Key HMIS Indicators for Tamil Nadu; Financial Year: 2019-20; Provisional Figures for the Period April to September; Updated On Weekly Basis; Status As On: 06 Nov 2020, 2:00 PM"
+National cumulative number and percentage daily data items_four time points_April- June 2020.pdf,pending_or_error,RuntimeError: PDF table extraction requires pdfplumber; source retained and logged
+Other.xls,processed_as_html_HMIS,"1 table(s); headings=SAS Output; Performance of Key HMIS Indicators for Tamil Nadu; Financial Year: 2019-20; Provisional Figures for the Period April to September; Updated On Weekly Basis; Status As On: 06 Nov 2020, 2:00 PM"
+RHS 2019-20.pdf,pending_or_error,RuntimeError: PDF table extraction requires pdfplumber; source retained and logged

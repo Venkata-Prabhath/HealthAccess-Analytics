@@ -1,0 +1,38 @@
+﻿S.No.,State/UT,2005 - Doctors at PHCs - Required1 - (R),2005 - Doctors at PHCs - Sanctioned - (S),2005 - Doctors at PHCs - In Position - (P),2005 - Doctors at PHCs - Vacant - (S-P),2005 - Doctors at PHCs - Shortfall - (R-P),Note of 2005 - Doctors at PHCs - Shortfall - (R-P),2018 - Doctors at PHCs - Required1 - (R),2018 - Doctors at PHCs - Sanctioned - (S),2018 - Doctors at PHCs - In Position - (P),2018 - Doctors at PHCs - Vacant - (S-P),Note of 2018 - Doctors at PHCs - Vacant - (S-P),2018 - Doctors at PHCs - Shortfall - (R-P),Note of 2018 - Doctors at PHCs - Shortfall - (R-P),state_standardized
+1,Andhra Pradesh,1570,2497,2137,360,,*,1147,2267,2045,222,,,*,Andhra Pradesh
+2,Arunachal Pradesh,85,78,78,0,7,,143,,125,,,18,,Arunachal Pradesh
+3,Assam,610,,,,,,946,,1376,,,,*,Assam
+4,Bihar,1648,,,,,,1899,2078,1786,292,,113,,Bihar
+5,Chhattisgarh,517,1034,628,406,,*,793,793,359,434,,434,,Chhattisgarh
+6,Goa,19,56,53,3,,*,25,48,56,,*,,*,Goa
+7,Gujarat,1070,1070,848,222,222,,1474,1865,1321,544,,153,,Gujarat
+8,Haryana,408,862,862,0,,*,368,551,491,60,,,*,Haryana
+9,Himachal Pradesh,439,354,467,*,,*,576,636,622,14,,,*,Himachal Pradesh
+10,Jammu & Kashmir,334,668,643,25,,*,637,1347,694,653,,,*,Jammu & Kashmir
+11,Jharkhand,561,,,,,,298,556,340,216,,,*,Jharkhand
+12,Karnataka,1681,2237,2041,196,,*,2359,2359,2136,223,,223,,Karnataka
+13,Kerala,911,1345,949,396,,*,849,1120,1169,,*,,*,Kerala
+14,Madhya Pradesh,1192,1278,839,439,353,,1171,1771,1112,659,,59,,Madhya Pradesh
+15,Maharashtra,1780,3157,3158,*,,*,1823,3009,2929,80,,,*,Maharashtra
+16,Manipur,72,95,67,28,5,,91,238,194,44,,,*,Manipur
+17,Meghalaya,101,127,123,4,,*,108,128,130,,*,,*,Meghalaya
+18,Mizoram,57,57,35,22,22,,57,152,59,93,,,*,Mizoram
+19,Nagaland,87,53,53,0,34,,126,108,118,,*,8,,Nagaland
+20,Odisha,1282,1353,1353,0,,*,1288,1326,917,409,,371,,Odisha
+21,Punjab,484,646,373,273,111,,432,593,480,113,,,*,Punjab
+22,Rajasthan,1713,1517,1506,11,207,,2078,2751,2396,355,,,*,Rajasthan
+23,Sikkim,24,48,48,0,,*,24,,24,,,0,,Sikkim
+24,Tamil Nadu,1380,3806,2257,1549,,*,1421,3136,2780,356,,,*,Tamil Nadu
+25,Telangana,,,,,,,643,1254,1066,188,,,*,Telangana
+26,Tripura,73,161,152,9,,*,108,0,119,,*,,*,Tripura
+27,Uttarakhand,225,272,182,90,43,,257,425,241,184,,16,,Uttarakhand
+28,Uttar Pradesh,3660,,,,,,3621,4509,1344,3165,,2277,,Uttar Pradesh
+29,West Bengal,1173,1560,1319,241,,*,913,1268,1016,252,,,*,West Bengal
+30,A& N Islands,20,36,36,0,,*,22,42,34,8,,,*,A& N Islands
+31,Chandigarh,0,0,0,0,0,,0,0,0,0,,0,,Chandigarh
+32,D & N Haveli,6,6,6,0,0,,9,15,8,7,,1,,D & N Haveli
+33,Daman & Diu,3,5,5,0,,*,4,5,4,1,,0,,Daman & Diu
+34,Delhi,8,31,23,8,,*,5,21,22,,*,,*,Delhi
+35,Lakshadweep,4,4,4,0,0,,4,8,8,0,,,*,Lakshadweep
+36,Puducherry,39,63,63,0,,*,24,38,46,,*,,*,Puducherry
+,All India2/Total,23236,24476,20308,4282,1004,,25743,34417,27567,8572,,3673,,All India2/Total

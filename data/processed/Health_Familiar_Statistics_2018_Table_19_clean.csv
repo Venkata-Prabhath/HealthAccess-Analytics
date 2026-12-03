@@ -1,0 +1,38 @@
+﻿S.No.,State/UT,Required(1) (R),Sanctioned (S),In Position (P),Vacant (S-P),Note of Vacant (S-P),Shortfall (R-P),Note of - Shortfall (R-P),state_standardized
+1,Andhra Pradesh,1147,1264,1172,92,,,*,Andhra Pradesh
+2,Arunachal Pradesh,143,,6,,,137,,Arunachal Pradesh
+3,Assam,946,379,308,71,,638,,Assam
+4,Bihar,1899,850,95,755,,1804,,Bihar
+5,Chhattisgarh,793,793,713,80,,80,,Chhattisgarh
+6,Goa,25,11,9,2,,16,,Goa
+7,Gujarat,1474,1474,851,623,,623,,Gujarat
+8,Haryana,368,297,268,29,,100,,Haryana
+9,Himachal Pradesh,576,146,0,146,,576,,Himachal Pradesh
+10,Jammu & Kashmir,637,154,94,60,,543,,Jammu & Kashmir
+11,Jharkhand,298,298,19,279,,279,,Jharkhand
+12,Karnataka,2359,1449,1089,360,,1270,,Karnataka
+13,Kerala,849,13,13,0,,836,,Kerala
+14,Madhya Pradesh,1171,1171,1314,,*,,*,Madhya Pradesh
+15,Maharashtra,1823,2392,1628,764,,195,,Maharashtra
+16,Manipur,91,75,59,16,,32,,Manipur
+17,Meghalaya,108,67,106,,*,2,,Meghalaya
+18,Mizoram,57,85,19,66,,38,,Mizoram
+19,Nagaland,126,13,0,13,,126,,Nagaland
+20,Odisha,1288,1162,528,634,,760,,Odisha
+21,Punjab,432,489,444,45,,,*,Punjab
+22,Rajasthan,2078,2070,1344,726,,734,,Rajasthan
+23,Sikkim,24,24,14,10,,10,,Sikkim
+24,Tamil Nadu,1421,1421,1058,363,,363,,Tamil Nadu
+25,Telangana,643,1111,944,167,,,*,Telangana
+26,Tripura,108,0,0,0,,108,,Tripura
+27,Uttarakhand,257,195,127,68,,130,,Uttarakhand
+28,Uttar Pradesh,3621,3781,3129,652,,492,,Uttar Pradesh
+29,West Bengal,913,461,277,184,,636,,West Bengal
+30,A & N Islands,22,20,20,0,,2,,A & N Islands
+31,Chandigarh,0,0,0,0,,0,,Chandigarh
+32,D & N Haveli,9,0,0,0,,9,,D & N Haveli
+33,Daman & Diu,4,1,1,0,,3,,Daman & Diu
+34,Delhi,5,14,11,3,,,*,Delhi
+35,Lakshadweep,4,1,1,0,,3,,Lakshadweep
+36,Puducherry,24,13,12,1,,12,,Puducherry
+,All India(2),25743,21694,15673,6209,,10557,,All India(2)

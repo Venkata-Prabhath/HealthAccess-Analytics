@@ -1,0 +1,38 @@
+﻿S.No.,State/UT,Average Number of Villages covered by a - Sub Centre,Average Number of Villages covered by a - PHC,Average Number of Villages covered by a - CHC,Number of Sub Centres Per PHC,Number of PHCs Per CHC,state_standardized
+1,Andhra Pradesh,2,15,88,7,6,Andhra Pradesh
+2,Arunachal Pradesh,18,39,89,2,2,Arunachal Pradesh
+3,Assam,6,28,153,5,6,Assam
+4,Bihar,5,24,299,5,13,Bihar
+5,Chhattisgarh,4,25,119,7,5,Chhattisgarh
+6,Goa,2,13,84,9,6,Goa
+7,Gujarat,2,12,50,6,4,Gujarat
+8,Haryana,3,19,61,7,3,Haryana
+9,Himachal Pradesh,10,36,227,4,6,Himachal Pradesh
+10,Jammu & Kashmir,2,10,78,5,8,Jammu & Kashmir
+11,Jharkhand,8,109,189,13,2,Jharkhand
+12,Karnataka,3,12,142,4,11,Karnataka
+13,Kerala,0,1,4,6,4,Kerala
+14,Madhya Pradesh,5,47,178,10,4,Madhya Pradesh
+15,Maharashtra,4,24,121,6,5,Maharashtra
+16,Manipur,6,28,113,5,4,Manipur
+17,Meghalaya,15,63,244,4,4,Meghalaya
+18,Mizoram,2,15,92,6,6,Mizoram
+19,Nagaland,4,11,68,3,6,Nagaland
+20,Odisha,8,40,136,5,3,Odisha
+21,Punjab,4,29,83,7,3,Punjab
+22,Rajasthan,3,21,76,7,4,Rajasthan
+23,Sikkim,3,19,226,6,12,Sikkim
+24,Tamil Nadu,2,11,42,6,4,Tamil Nadu
+25,Telangana,2,17,118,7,7,Telangana
+26,Tripura,1,8,40,9,5,Tripura
+27,Uttarakhand,9,65,251,7,4,Uttarakhand
+28,Uttar Pradesh,5,29,130,6,4,Uttar Pradesh
+29,West Bengal,4,44,116,11,3,West Bengal
+30,A & N Islands,5,25,139,6,6,A & N Islands
+31,Chandigarh,0,,,,,Chandigarh
+32,D & N Haveli,1,7,33,8,5,D & N Haveli
+33,Daman & Diu,1,5,10,7,2,Daman & Diu
+34,Delhi,9,22,,2,,Delhi
+35,Lakshadweep,2,5,7,4,1,Lakshadweep
+36,Puducherry,2,4,30,2,8,Puducherry
+,All India,4,25,114,6,5,All India

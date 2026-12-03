@@ -1,0 +1,38 @@
+﻿S.No.,State/UT,Number of CHCs Functioning,Number of Community Health Centres - With functional X-Ray machine,Number of Community Health Centres - With quarters for specialist Doctors,Number of Community Health Centres - With specialist Doctors living in quarters,Number of Community Health Centres - With referral transport available,Number of Community Health Centres - With registered RKS,Number of Community Health Centres - Functioning as per IPHS norms,No. of CHC having a regular supply of - Allopathic drugs for common ailments,No. of CHC having a regular supply of - AYUSH drugs for common ailments,state_standardized
+1,Andhra Pradesh,193,95,0,0,193,193,0,193,91,Andhra Pradesh
+2,Arunachal Pradesh,63,7,5,3,56,63,0,61,35,Arunachal Pradesh
+3,Assam,172,77,114,79,156,172,0,172,108,Assam
+4,Bihar,150,150,28,24,148,68,,150,,Bihar
+5,Chhattisgarh,169,129,87,54,155,152,0,161,91,Chhattisgarh
+6,Goa,4,4,0,0,4,4,4,4,4,Goa
+7,Gujarat,363,250,141,83,317,339,,363,0,Gujarat
+8,Haryana,113,53,55,16,113,113,4,113,91,Haryana
+9,Himachal Pradesh,91,67,54,11,91,89,0,91,0,Himachal Pradesh
+10,Jammu & Kashmir,84,83,45,25,84,84,,84,38,Jammu & Kashmir
+11,Jharkhand,171,65,78,51,171,171,0,171,79,Jharkhand
+12,Karnataka,206,166,156,89,193,206,0,206,98,Karnataka
+13,Kerala,227,29,0,0,190,227,7,227,0,Kerala
+14,Madhya Pradesh,309,223,219,138,309,309,6,309,223,Madhya Pradesh
+15,Maharashtra,361,267,253,245,360,360,178,360,360,Maharashtra
+16,Manipur,23,21,20,0,23,23,0,23,23,Manipur
+17,Meghalaya,28,11,8,5,25,28,0,28,21,Meghalaya
+18,Mizoram,9,8,2,0,9,9,0,9,7,Mizoram
+19,Nagaland,21,2,6,1,21,21,1,17,7,Nagaland
+20,Odisha,377,64,349,294,377,374,0,377,312,Odisha
+21,Punjab,151,118,87,41,130,149,0,151,138,Punjab
+22,Rajasthan,588,424,406,251,547,582,0,579,301,Rajasthan
+23,Sikkim,2,1,0,0,2,2,0,2,2,Sikkim
+24,Tamil Nadu,385,200,82,39,385,385,349,385,385,Tamil Nadu
+25,Telangana,91,44,0,0,91,91,0,91,91,Telangana
+26,Tripura,22,14,0,4,22,22,0,22,20,Tripura
+27,Uttarakhand,67,44,60,29,67,67,35,67,67,Uttarakhand
+28,Uttar Pradesh,822,358,594,332,597,466,134,654,594,Uttar Pradesh
+29,West Bengal,348,131,102,51,328,348,0,344,307,West Bengal
+30,A& N Islands,4,4,4,0,4,4,4,4,4,A& N Islands
+31,Chandigarh,0,0,0,0,0,0,0,0,0,Chandigarh
+32,D & N Haveli,2,2,0,0,2,2,2,2,2,D & N Haveli
+33,Daman & Diu,2,2,2,1,2,2,2,2,2,Daman & Diu
+34,Delhi,0,0,0,0,0,0,0,0,0,Delhi
+35,Lakshadweep,3,3,0,0,3,3,3,3,3,Lakshadweep
+36,Puducherry,3,3,3,0,3,3,3,3,3,Puducherry
+,All India,5624,3119,2960,1866,5178,5131,732,5428,3507,All India

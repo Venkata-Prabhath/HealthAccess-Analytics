@@ -1,0 +1,38 @@
+﻿S.No.,State/UT,Total no. of FRUs,FRUs with more than 30 beds - Number,FRUs with more than 30 beds - %,FRUs with OT - Number,FRUs with OT - %,FRUs with Labour room - Number,FRUs with Labour room - %,FRUs with Blood Storage/linkage facility - Number,FRUs with Blood Storage/linkage facility - %,state_standardized
+1,Andhra Pradesh,235,80,34.0,235,100.0,235,100.0,119,50.6,Andhra Pradesh
+2,Arunachal Pradesh,14,10,71.4,13,92.9,13,92.9,13,92.9,Arunachal Pradesh
+3,Assam,80,80,100.0,80,100.0,80,100.0,39,48.8,Assam
+4,Bihar,150,150,100.0,150,100.0,150,100.0,65,43.3,Bihar
+5,Chhattisgarh,75,57,76.0,69,92.0,75,100.0,62,82.7,Chhattisgarh
+6,Goa,33,8,24.2,2,6.1,2,6.1,2,6.1,Goa
+7,Gujarat,132,132,100.0,132,100.0,132,100.0,116,87.9,Gujarat
+8,Haryana,51,45,88.2,46,90.2,51,100.0,40,78.4,Haryana
+9,Himachal Pradesh,17,17,100.0,17,100.0,17,100.0,17,100.0,Himachal Pradesh
+10,Jammu & Kashmir,99,74,74.7,86,86.9,99,100.0,50,50.5,Jammu & Kashmir
+11,Jharkhand,76,28,36.8,76,100.0,76,100.0,46,60.5,Jharkhand
+12,Karnataka,230,230,100.0,230,100.0,230,100.0,139,60.4,Karnataka
+13,Kerala,13,13,100.0,13,100.0,13,100.0,13,100.0,Kerala
+14,Madhya Pradesh,148,145,98.0,148,100.0,148,100.0,148,100.0,Madhya Pradesh
+15,Maharashtra,245,184,75.1,245,100.0,245,100.0,230,93.9,Maharashtra
+16,Manipur,7,6,85.7,6,85.7,6,85.7,1,14.3,Manipur
+17,Meghalaya,7,6,85.7,7,100.0,7,100.0,4,57.1,Meghalaya
+18,Mizoram,9,9,100.0,9,100.0,9,100.0,9,100.0,Mizoram
+19,Nagaland,16,11,68.8,17,106.3,21,131.3,6,37.5,Nagaland
+20,Odisha,89,64,71.9,89,100.0,89,100.0,89,100.0,Odisha
+21,Punjab,254,108,42.5,183,72.0,187,73.6,68,26.8,Punjab
+22,Rajasthan,153,153,100.0,153,100.0,153,100.0,95,62.1,Rajasthan
+23,Sikkim,3,3,100.0,3,100.0,3,100.0,3,100.0,Sikkim
+24,Tamil Nadu,544,544,100.0,544,100.0,544,100.0,544,100.0,Tamil Nadu
+25,Telangana,135,135,100.0,135,100.0,135,100.0,135,100.0,Telangana
+26,Tripura,10,10,100.0,7,70.0,10,100.0,10,100.0,Tripura
+27,Uttarakhand,51,33,64.7,35,68.6,35,68.6,21,41.2,Uttarakhand
+28,Uttar Pradesh,334,334,100.0,334,100.0,334,100.0,334,100.0,Uttar Pradesh
+29,West Bengal,141,115,81.6,115,81.6,124,87.9,70,49.6,West Bengal
+30,A& N Islands,1,1,100.0,1,100.0,1,100.0,1,100.0,A& N Islands
+31,Chandigarh,5,5,100.0,4,80.0,5,100.0,5,100.0,Chandigarh
+32,D & N Haveli,2,2,100.0,2,100.0,2,100.0,2,100.0,D & N Haveli
+33,Daman & Diu,4,4,100.0,4,100.0,4,100.0,4,100.0,Daman & Diu
+34,Delhi,,,,,,,,,,Delhi
+35,Lakshadweep,2,2,100.0,2,100.0,2,100.0,2,100.0,Lakshadweep
+36,Puducherry,4,4,100.0,4,100.0,4,100.0,4,100.0,Puducherry
+,All India,3369,2802,83.2,3196,94.9,3241,96.2,2506,74.4,All India

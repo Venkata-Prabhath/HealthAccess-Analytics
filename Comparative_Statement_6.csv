@@ -1,0 +1,38 @@
+S.No.,State/UT,2005 - Doctors at PHCs - Required1 - (R),2005 - Doctors at PHCs - Sanctioned - (S),2005 - Doctors at PHCs - In Position - (P),2005 - Doctors at PHCs - Vacant - (S-P),2005 - Doctors at PHCs - Shortfall - (R-P),Note of 2005 - Doctors at PHCs - Shortfall - (R-P),2018 - Doctors at PHCs - Required1 - (R),2018 - Doctors at PHCs - Sanctioned - (S),2018 - Doctors at PHCs - In Position - (P),2018 - Doctors at PHCs - Vacant - (S-P),Note of 2018 - Doctors at PHCs - Vacant - (S-P),2018 - Doctors at PHCs - Shortfall - (R-P),Note of 2018 - Doctors at PHCs - Shortfall - (R-P)
+1,Andhra Pradesh,1570,2497,2137,360,NA,*,1147,2267,2045,222,NA,NA,*
+2,Arunachal Pradesh,85,78,78,0,7,NA,143,NA,125,NA,NA,18,NA
+3,Assam,610,NA,NA,NA,NA,NA,946,NA,1376,NA,NA,NA,*
+4,Bihar,1648,NA,NA,NA,NA,NA,1899,2078,1786,292,NA,113,NA
+5,Chhattisgarh,517,1034,628,406,NA,*,793,793,359,434,NA,434,NA
+6,Goa,19,56,53,3,NA,*,25,48,56,NA,*,NA,*
+7,Gujarat,1070,1070,848,222,222,NA,1474,1865,1321,544,NA,153,NA
+8,Haryana,408,862,862,0,NA,*,368,551,491,60,NA,NA,*
+9,Himachal Pradesh,439,354,467,*,NA,*,576,636,622,14,NA,NA,*
+10,Jammu & Kashmir,334,668,643,25,NA,*,637,1347,694,653,NA,NA,*
+11,Jharkhand,561,NA,NA,NA,NA,NA,298,556,340,216,NA,NA,*
+12,Karnataka,1681,2237,2041,196,NA,*,2359,2359,2136,223,NA,223,NA
+13,Kerala,911,1345,949,396,NA,*,849,1120,1169,NA,*,NA,*
+14,Madhya Pradesh,1192,1278,839,439,353,NA,1171,1771,1112,659,NA,59,NA
+15,Maharashtra,1780,3157,3158,*,NA,*,1823,3009,2929,80,NA,NA,*
+16,Manipur,72,95,67,28,5,NA,91,238,194,44,NA,NA,*
+17,Meghalaya,101,127,123,4,NA,*,108,128,130,NA,*,NA,*
+18,Mizoram,57,57,35,22,22,NA,57,152,59,93,NA,NA,*
+19,Nagaland,87,53,53,0,34,NA,126,108,118,NA,*,8,NA
+20,Odisha,1282,1353,1353,0,NA,*,1288,1326,917,409,NA,371,NA
+21,Punjab,484,646,373,273,111,NA,432,593,480,113,NA,NA,*
+22,Rajasthan,1713,1517,1506,11,207,NA,2078,2751,2396,355,NA,NA,*
+23,Sikkim,24,48,48,0,NA,*,24,NA,24,NA,NA,0,NA
+24,Tamil Nadu,1380,3806,2257,1549,NA,*,1421,3136,2780,356,NA,NA,*
+25,Telangana,NA,NA,NA,NA,NA,NA,643,1254,1066,188,NA,NA,*
+26,Tripura,73,161,152,9,NA,*,108,0,119,NA,*,NA,*
+27,Uttarakhand,225,272,182,90,43,NA,257,425,241,184,NA,16,NA
+28,Uttar Pradesh,3660,NA,NA,NA,NA,NA,3621,4509,1344,3165,NA,2277,NA
+29,West Bengal,1173,1560,1319,241,NA,*,913,1268,1016,252,NA,NA,*
+30,A& N Islands,20,36,36,0,NA,*,22,42,34,8,NA,NA,*
+31,Chandigarh,0,0,0,0,0,NA,0,0,0,0,NA,0,NA
+32,D & N Haveli,6,6,6,0,0,NA,9,15,8,7,NA,1,NA
+33,Daman & Diu,3,5,5,0,NA,*,4,5,4,1,NA,0,NA
+34,Delhi,8,31,23,8,NA,*,5,21,22,NA,*,NA,*
+35,Lakshadweep,4,4,4,0,0,NA,4,8,8,0,NA,NA,*
+36,Puducherry,39,63,63,0,NA,*,24,38,46,NA,*,NA,*
+NA,All India2/Total,23236,24476,20308,4282,1004,NA,25743,34417,27567,8572,NA,3673,NA

@@ -1,0 +1,38 @@
+S.No.,State/UT,Number of CHCs Functioning,Number of Community Health Centres - With functional X-Ray machine,Number of Community Health Centres - With quarters for specialist Doctors,Number of Community Health Centres - With specialist Doctors living in quarters,Number of Community Health Centres - With referral transport available,Number of Community Health Centres - With registered RKS,Number of Community Health Centres - Functioning as per IPHS norms,No. of CHC having a regular supply of - Allopathic drugs for common ailments,No. of CHC having a regular supply of - AYUSH drugs for common ailments
+1,Andhra Pradesh,193,95,0,0,193,193,0,193,91
+2,Arunachal Pradesh,63,7,5,3,56,63,0,61,35
+3,Assam,172,77,114,79,156,172,0,172,108
+4,Bihar,150,150,28,24,148,68,NA,150,NA
+5,Chhattisgarh,169,129,87,54,155,152,0,161,91
+6,Goa,4,4,0,0,4,4,4,4,4
+7,Gujarat,363,250,141,83,317,339,NA,363,0
+8,Haryana,113,53,55,16,113,113,4,113,91
+9,Himachal Pradesh,91,67,54,11,91,89,0,91,0
+10,Jammu & Kashmir,84,83,45,25,84,84,NA,84,38
+11,Jharkhand,171,65,78,51,171,171,0,171,79
+12,Karnataka,206,166,156,89,193,206,0,206,98
+13,Kerala,227,29,0,0,190,227,7,227,0
+14,Madhya Pradesh,309,223,219,138,309,309,6,309,223
+15,Maharashtra,361,267,253,245,360,360,178,360,360
+16,Manipur,23,21,20,0,23,23,0,23,23
+17,Meghalaya,28,11,8,5,25,28,0,28,21
+18,Mizoram,9,8,2,0,9,9,0,9,7
+19,Nagaland,21,2,6,1,21,21,1,17,7
+20,Odisha,377,64,349,294,377,374,0,377,312
+21,Punjab,151,118,87,41,130,149,0,151,138
+22,Rajasthan,588,424,406,251,547,582,0,579,301
+23,Sikkim,2,1,0,0,2,2,0,2,2
+24,Tamil Nadu,385,200,82,39,385,385,349,385,385
+25,Telangana,91,44,0,0,91,91,0,91,91
+26,Tripura,22,14,0,4,22,22,0,22,20
+27,Uttarakhand,67,44,60,29,67,67,35,67,67
+28,Uttar Pradesh,822,358,594,332,597,466,134,654,594
+29,West Bengal,348,131,102,51,328,348,0,344,307
+30,A& N Islands,4,4,4,0,4,4,4,4,4
+31,Chandigarh,0,0,0,0,0,0,0,0,0
+32,D & N Haveli,2,2,0,0,2,2,2,2,2
+33,Daman & Diu,2,2,2,1,2,2,2,2,2
+34,Delhi,0,0,0,0,0,0,0,0,0
+35,Lakshadweep,3,3,0,0,3,3,3,3,3
+36,Puducherry,3,3,3,0,3,3,3,3,3
+NA,All India,5624,3119,2960,1866,5178,5131,732,5428,3507

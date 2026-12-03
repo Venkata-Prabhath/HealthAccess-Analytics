@@ -1,0 +1,37 @@
+S.No.,Population Covered (Range),Name of States/UTs,Average Rural Population covered (Census 2011)
+1,Less than 10000,Lakshadweep,3535
+1,Less than 10000,Arunachal Pradesh,7457
+1,Less than 10000,Mizoram,9218
+2,10000-20000,Himachal Pradesh,10722
+2,10000-20000,A& N Islands,10777
+2,10000-20000,Nagaland,11171
+2,10000-20000,Jammu & Kashmir,14298
+2,10000-20000,Daman & Diu,15099
+2,10000-20000,Karnataka,15884
+2,10000-20000,Puducherry,16467
+2,10000-20000,Sikkim,19042
+3,20000-30000,D & N Haveli,20346
+3,20000-30000,Kerala,20578
+3,20000-30000,Meghalaya,21958
+3,20000-30000,Goa,22069
+3,20000-30000,Manipur,22216
+3,20000-30000,Gujarat,23538
+3,20000-30000,Chhattisgarh,24726
+3,20000-30000,Rajasthan,24784
+3,20000-30000,Tripura,25115
+3,20000-30000,Tamil Nadu,26200
+3,20000-30000,Odisha,27151
+3,20000-30000,Uttarakhand,27381
+3,20000-30000,Assam,28337
+4,30000-40000,Andhra Pradesh,30319
+4,30000-40000,Telangana,33570
+4,30000-40000,Maharashtra,33766
+5,40000-50000,Punjab,40149
+5,40000-50000,Uttar Pradesh,42893
+5,40000-50000,Haryana,44862
+5,40000-50000,Madhya Pradesh,44882
+5,40000-50000,Bihar,48626
+6,Above 50000,West Bengal,68109
+6,Above 50000,Delhi,83808
+6,Above 50000,Jharkhand,84077
+NA,All India1,All India1,32387

@@ -1,0 +1,13 @@
+# HealthAccess Analytics — project plan
+
+| Phase | Status | Notes |
+|---|---|---|
+| 1. Dataset audit | Complete | Four audit reports created. The original collection was initially at the workspace root; source copies now exist in `data/raw/`. |
+| 2. Data engineering and cleaning | Complete with PDF extraction pending | Ingestion, normalization, validation, quality logs, and processed outputs are in place. PDF parser dependency is unavailable in this environment. |
+| 3. Exploratory data analysis | Not started | Use only audited and period-labeled data. |
+| 4. Healthcare gap/accessibility analysis | Not started | District infrastructure/population inputs are currently insufficient. |
+| 5. Machine learning experiments | Not started | Reassess only after aligned feature availability is established. |
+| 6. Streamlit dashboard | Not started | Build from processed data after analysis. |
+| 7. Testing, documentation, deployment preparation | Not started | The project brief requests tests and application verification in this phase. |
+
+Phase 2 did not perform cross-dataset joins. The guarded integration utility requires explicit evidence for geography, period, facility definition, aggregation level, and unique keys.

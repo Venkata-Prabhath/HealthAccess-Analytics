@@ -1,0 +1,38 @@
+﻿S.No.,State/UT,Average Rural Area (Sq. Km.) covered by a - Sub Centre,Average Rural Area (Sq. Km.) covered by a - PHC,Average Rural Area (Sq. Km.) covered by a - CHC,Average Radial Distance (Kms) covered by a - Sub Centre,Average Radial Distance (Kms) covered by a - PHC,Average Radial Distance (Kms) covered by a - CHC,state_standardized
+1,Andhra Pradesh,21.3,138.5,823.09,2.6,6.64,16.18,Andhra Pradesh
+2,Arunachal Pradesh,,,,,,,Arunachal Pradesh
+3,Assam,6.81,33.41,183.74,1.47,3.26,7.65,Assam
+4,Bihar,9.23,48.36,612.26,1.71,3.92,13.96,Bihar
+5,Chhattisgarh,25.37,166.38,780.71,2.84,7.28,15.76,Chhattisgarh
+6,Goa,6.19,52.96,331.0,1.4,4.1,10.26,Goa
+7,Gujarat,20.85,129.44,525.61,2.58,6.42,12.93,Gujarat
+8,Haryana,16.31,114.77,373.77,2.28,6.04,10.91,Haryana
+9,Himachal Pradesh,26.58,96.18,608.82,2.91,5.53,13.92,Himachal Pradesh
+10,Jammu & Kashmir,74.48,346.92,2630.83,4.87,10.51,28.93,Jammu & Kashmir
+11,Jharkhand,20.13,259.96,453.02,2.53,9.09,12.01,Jharkhand
+12,Karnataka,19.7,78.86,903.09,2.5,5.01,16.95,Karnataka
+13,Kerala,6.62,41.94,156.88,1.45,3.65,7.07,Kerala
+14,Madhya Pradesh,26.92,257.29,975.03,2.93,9.05,17.61,Madhya Pradesh
+15,Maharashtra,23.3,135.96,686.6,2.72,6.58,14.78,Maharashtra
+16,Manipur,51.63,243.38,962.93,4.05,8.8,17.5,Manipur
+17,Meghalaya,49.99,205.06,790.93,3.99,8.08,15.86,Meghalaya
+18,Mizoram,56.98,369.84,2342.33,4.26,10.85,27.3,Mizoram
+19,Nagaland,41.25,129.65,777.88,3.62,6.42,15.73,Nagaland
+20,Odisha,22.78,118.29,404.13,2.69,6.13,11.34,Odisha
+21,Punjab,0.71,4.85,13.89,0.48,1.24,2.1,Punjab
+22,Rajasthan,23.3,161.5,570.76,2.72,7.17,13.48,Rajasthan
+23,Sikkim,38.62,236.54,2838.5,3.51,8.68,30.05,Sikkim
+24,Tamil Nadu,14.53,89.1,328.86,2.15,5.32,10.23,Tamil Nadu
+25,Telangana,20.01,147.67,1043.4,2.52,6.85,18.22,Telangana
+26,Tripura,9.9,93.46,458.82,1.77,5.45,12.08,Tripura
+27,Uttarakhand,28.47,204.6,784.79,3.01,8.07,15.8,Uttarakhand
+28,Uttar Pradesh,11.37,64.45,283.9,1.9,4.53,9.5,Uttar Pradesh
+29,West Bengal,8.07,91.6,240.31,1.6,5.4,8.74,West Bengal
+30,A& N Islands,5.23,29.24,160.82,1.29,3.05,7.15,A& N Islands
+31,Chandigarh,0.26,,,0.29,,,Chandigarh
+32,D & N Haveli,4.44,35.0,157.5,1.19,3.34,7.08,D & N Haveli
+33,Daman & Diu,2.4,15.62,31.24,0.87,2.23,3.15,Daman & Diu
+34,Delhi,30.78,73.87,,3.13,4.85,,Delhi
+35,Lakshadweep,0.58,2.01,2.68,0.43,0.8,0.92,Lakshadweep
+36,Puducherry,4.01,9.03,72.25,1.13,1.7,4.79,Puducherry
+,All India,18.64,114.73,525.17,2.44,6.04,12.93,All India
