@@ -6,7 +6,7 @@
 | 2. Data engineering and cleaning | Complete with PDF extraction pending | Ingestion, normalization, validation, quality logs, and processed outputs are in place. PDF parser dependency is unavailable in this environment. |
 | 3. Exploratory data analysis | Complete | State-level RHS and historical HMIS descriptive summaries plus interactive Plotly figures are in `reports/`. Counts remain period-labeled and unadjusted where denominators are unavailable. |
 | 4. Healthcare gap/accessibility analysis | Complete with district index withheld | State-level facility capability complements and vacancy rates calculated; no district score generated because aligned district inputs are missing. |
-| 5. Machine learning experiments | Not started | Reassess only after aligned feature availability is established. |
+| 5. Machine learning experiments | Complete | A limited state/UT RHS capability clustering experiment was evaluated; no district prediction or future forecast is supported. |
 | 6. Streamlit dashboard | Not started | Build from processed data after analysis. |
 | 7. Testing, documentation, deployment preparation | Not started | The project brief requests tests and application verification in this phase. |
 

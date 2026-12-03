@@ -1,0 +1,9 @@
+﻿method,k,silhouette,observations,features,random_seed,notes
+KMeans,2,0.24792217846929376,31,9,42,Unsupervised separation metric; not accuracy.
+Agglomerative Ward,2,0.2672160578272981,31,9,,Unsupervised separation metric; not accuracy.
+KMeans,3,0.21898456501321303,31,9,42,Unsupervised separation metric; not accuracy.
+Agglomerative Ward,3,0.21898456501321303,31,9,,Unsupervised separation metric; not accuracy.
+KMeans,4,0.23920128640554777,31,9,42,Unsupervised separation metric; not accuracy.
+Agglomerative Ward,4,0.24168392553249893,31,9,,Unsupervised separation metric; not accuracy.
+KMeans,5,0.26922914645767176,31,9,42,Unsupervised separation metric; not accuracy.
+Agglomerative Ward,5,0.26111738746895446,31,9,,Unsupervised separation metric; not accuracy.
