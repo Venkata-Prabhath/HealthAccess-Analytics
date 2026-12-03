@@ -1,0 +1,35 @@
+﻿domain,indicator,year,value,source_file,geography,period_note
+Facilities,Sub Centres,2017,8712.0,Comparative_Statement_12.csv,Tamil Nadu,As on March 2017
+Facilities,Sub Centres,2018,8712.0,Comparative_Statement_12.csv,Tamil Nadu,As on March 2018
+Facilities,PHCs,2017,1362.0,Comparative_Statement_12.csv,Tamil Nadu,As on March 2017
+Facilities,PHCs,2018,1421.0,Comparative_Statement_12.csv,Tamil Nadu,As on March 2018
+Facilities,CHCs,2017,385.0,Comparative_Statement_12.csv,Tamil Nadu,As on March 2017
+Facilities,CHCs,2018,385.0,Comparative_Statement_12.csv,Tamil Nadu,As on March 2018
+Workforce in position,ANM at Sub Centre & PHC,2017,7957.0,Comparative_Statement_14.csv,Tamil Nadu,In position; March 2017
+Workforce in position,ANM at Sub Centre & PHC,2018,7854.0,Comparative_Statement_14.csv,Tamil Nadu,In position; March 2018
+Workforce in position,Doctors at PHC,2017,2759.0,Comparative_Statement_14.csv,Tamil Nadu,In position; March 2017
+Workforce in position,Doctors at PHC,2018,2780.0,Comparative_Statement_14.csv,Tamil Nadu,In position; March 2018
+Workforce in position,Specialists at CHC,2017,78.0,Comparative_Statement_14.csv,Tamil Nadu,In position; March 2017
+Workforce in position,Specialists at CHC,2018,210.0,Comparative_Statement_14.csv,Tamil Nadu,In position; March 2018
+Workforce in position,Radiographers at CHC,2017,119.0,Comparative_Statement_15.csv,Tamil Nadu,In position; March 2017
+Workforce in position,Radiographers at CHC,2018,92.0,Comparative_Statement_15.csv,Tamil Nadu,In position; March 2018
+Workforce in position,Pharmacists at PHC & CHC,2017,1391.0,Comparative_Statement_15.csv,Tamil Nadu,In position; March 2017
+Workforce in position,Pharmacists at PHC & CHC,2018,2097.0,Comparative_Statement_15.csv,Tamil Nadu,In position; March 2018
+Workforce in position,Lab Technicians at PHC & CHC,2017,1395.0,Comparative_Statement_15.csv,Tamil Nadu,In position; March 2017
+Workforce in position,Lab Technicians at PHC & CHC,2018,967.0,Comparative_Statement_15.csv,Tamil Nadu,In position; March 2018
+Workforce in position,Nursing Staff at PHCs & CHCs,2017,7487.0,Comparative_Statement_15.csv,Tamil Nadu,In position; March 2017
+Workforce in position,Nursing Staff at PHCs & CHCs,2018,6360.0,Comparative_Statement_15.csv,Tamil Nadu,In position; March 2018
+Government hospitals and beds,Number of Rural Hospitals (Govt.),2013,1614.0,govthospitalbeds2013jan.csv,Tamil Nadu,Reference period 2013-01-01; population provisional/projected
+Government hospitals and beds,Number of beds in Rural Hospitals (Govt.),2013,12935.0,govthospitalbeds2013jan.csv,Tamil Nadu,Reference period 2013-01-01; population provisional/projected
+Government hospitals and beds,Number of Urban Hospitals (Govt.),2013,381.0,govthospitalbeds2013jan.csv,Tamil Nadu,Reference period 2013-01-01; population provisional/projected
+Government hospitals and beds,Number of beds in Urban Hospitals (Govt.),2013,49294.0,govthospitalbeds2013jan.csv,Tamil Nadu,Reference period 2013-01-01; population provisional/projected
+Government hospitals and beds,Number of Total Hospitals (Govt.),2013,1995.0,govthospitalbeds2013jan.csv,Tamil Nadu,Reference period 2013-01-01; population provisional/projected
+Government hospitals and beds,Number of beds in Total Hospitals (Govt.),2013,62229.0,govthospitalbeds2013jan.csv,Tamil Nadu,Reference period 2013-01-01; population provisional/projected
+Government hospitals and beds,Average Population Served Per Govt. Hospital,2013,37513.0,govthospitalbeds2013jan.csv,Tamil Nadu,Reference period 2013-01-01; population provisional/projected
+Government hospitals and beds,Average Population Served Per Govt. Hospital Bed,2013,1203.0,govthospitalbeds2013jan.csv,Tamil Nadu,Reference period 2013-01-01; population provisional/projected
+Rural population coverage proxy,Average Rural Population (Census 2011) covered by a - Sub Centre,2011,4273.0,Health_Familiar_Statistics_2018_Table_43.csv,Tamil Nadu,Rural population coverage based on Census 2011; state-level estimate
+Rural population coverage proxy,Average Rural Population (Census 2011) covered by a - PHC,2011,26200.0,Health_Familiar_Statistics_2018_Table_43.csv,Tamil Nadu,Rural population coverage based on Census 2011; state-level estimate
+Rural population coverage proxy,Average Rural Population (Census 2011) covered by a - CHC,2011,96700.0,Health_Familiar_Statistics_2018_Table_43.csv,Tamil Nadu,Rural population coverage based on Census 2011; state-level estimate
+Rural radial distance proxy,Average Radial Distance (Kms) covered by a - Sub Centre,2018,2.15,Health_Familiar_Statistics_2018_Table_44.csv,Tamil Nadu,State-level RHS estimate; not GIS travel distance
+Rural radial distance proxy,Average Radial Distance (Kms) covered by a - PHC,2018,5.32,Health_Familiar_Statistics_2018_Table_44.csv,Tamil Nadu,State-level RHS estimate; not GIS travel distance
+Rural radial distance proxy,Average Radial Distance (Kms) covered by a - CHC,2018,10.23,Health_Familiar_Statistics_2018_Table_44.csv,Tamil Nadu,State-level RHS estimate; not GIS travel distance
