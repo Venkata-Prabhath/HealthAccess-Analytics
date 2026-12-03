@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from dashboard.app import get_tn_facility_metrics, load_csv, read_hmis_sources
+from dashboard.app import district_indicator_points, district_map_figure, get_tn_facility_metrics, load_csv, read_hmis_sources
 from streamlit.testing.v1 import AppTest
 from src.analysis.eda import hmis_distribution, state_level_summary
 from src.machine_learning.experiments import build_state_feature_matrix, cluster_and_evaluate
@@ -58,6 +58,19 @@ def test_dashboard_loads_real_processed_datasets():
     hmis = read_hmis_sources()
     assert not hmis.empty
     assert (hmis["geography_level"] == "district").any()
+
+
+def test_overview_map_matches_all_historical_districts_for_selected_indicator():
+    hmis = read_hmis_sources()
+    points = district_indicator_points(hmis, "OPD (Allopathic)")
+    assert points["geography_standardized"].nunique() == 32
+    assert points["geography_standardized"].is_unique
+    assert points["reported_count"].notna().all()
+    assert points["latitude"].between(8, 14).all()
+    assert points["longitude"].between(76, 81).all()
+    figure = district_map_figure(points, "OPD (Allopathic)")
+    assert len(figure.data) == 1
+    assert len(figure.data[0].lat) == 32
 
 
 def test_every_dashboard_section_renders_without_exception():
