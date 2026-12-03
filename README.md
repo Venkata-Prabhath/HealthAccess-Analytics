@@ -134,7 +134,7 @@ One exploratory unsupervised experiment clusters **31 complete state/UT profiles
 
 The Streamlit app includes Overview, District Analysis, Healthcare Infrastructure, Workforce, Accessibility, Service Utilization, Machine Learning, and Sources & Methodology sections.
 
-The overview includes an interactive dot map for historical district HMIS indicators. Map coordinates come from the [Open Admin Data India administrative-divisions dataset](https://github.com/open-admin-data/india-administrative-divisions) under CC BY 4.0. Points show approximate district reference locations only; they are not healthcare sites, district polygons, coverage areas, or travel routes. The source HMIS counts remain unadjusted and provisional.
+The dashboard offers a dark/light appearance toggle. Overview includes an interactive dot map for historical district HMIS indicators. Workforce includes an interactive India state/UT reference map; selecting a marker updates the state-level workforce results. Map coordinates come from the [Open Admin Data India administrative-divisions dataset](https://github.com/open-admin-data/india-administrative-divisions) under CC BY 4.0. Points show approximate administrative reference locations only; they are not healthcare sites, district polygons, coverage areas, or travel routes. HMIS counts remain unadjusted and provisional, and workforce values remain absolute state totals.
 
     python -m streamlit run dashboard/app.py
 

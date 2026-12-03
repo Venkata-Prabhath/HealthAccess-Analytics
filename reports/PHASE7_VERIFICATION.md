@@ -7,7 +7,7 @@ Command run from the repository root:
     $env:LOKY_MAX_CPU_COUNT = '4'
     python -m pytest -q
 
-**Result:** 15 passed in 6.83 seconds; no failures or warnings in the final run.
+**Result:** 17 passed in 8.46 seconds; no failures in the final run.
 
 Coverage includes:
 
@@ -18,7 +18,7 @@ Coverage includes:
 - Gap-index normalization, missing-input behavior, and mixed-period rejection.
 - Actual source-based state and HMIS metric calculations.
 - State-level ML feature preparation, cluster evaluation, and score bounds.
-- Dashboard data loading and no-exception rendering of all eight dashboard sections.
+- Dashboard data loading, district map coverage, state-map selection, rendering of all eight sections, light/dark switching, and no-exception state changes.
 
 Synthetic values are limited to isolated unit-test fixtures for index math and clustering behavior. No synthetic data appears in analysis outputs or dashboard values.
 
@@ -28,7 +28,7 @@ The application was launched with:
 
     python -m streamlit run dashboard/app.py --server.headless true --server.port 8501
 
-The Streamlit health endpoint returned HTTP 200 with body ok. Streamlit AppTest rendered each navigation section without an exception. No separate browser screenshot was captured; Plotly figures from EDA, gap analysis and clustering are available under reports/figures/.
+The Streamlit health endpoint returned HTTP 200 with body ok. Streamlit AppTest rendered each navigation section and both appearance modes without a UI error. Workforce state selection was checked against all 36 source state/UT profiles. No separate browser screenshot was captured; Plotly figures from EDA, gap analysis and clustering are available under reports/figures/.
 
 ## Reproducible analysis runs
 

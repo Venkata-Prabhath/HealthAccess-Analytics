@@ -3,7 +3,16 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from dashboard.app import district_indicator_points, district_map_figure, get_tn_facility_metrics, load_csv, read_hmis_sources
+from dashboard.app import (
+    district_indicator_points,
+    district_map_figure,
+    get_tn_facility_metrics,
+    load_csv,
+    read_hmis_sources,
+    state_from_map_selection,
+    state_workforce_map_figure,
+    workforce_state_map_data,
+)
 from streamlit.testing.v1 import AppTest
 from src.analysis.eda import hmis_distribution, state_level_summary
 from src.machine_learning.experiments import build_state_feature_matrix, cluster_and_evaluate
@@ -73,6 +82,16 @@ def test_overview_map_matches_all_historical_districts_for_selected_indicator():
     assert len(figure.data[0].lat) == 32
 
 
+def test_workforce_india_map_covers_source_states_and_reads_click_selection():
+    data = workforce_state_map_data("Doctors at PHC")
+    assert data["state_standardized"].nunique() == 36
+    assert data["latitude"].notna().all() and data["longitude"].notna().all()
+    figure = state_workforce_map_figure(data)
+    assert sum(len(trace.lat) for trace in figure.data) == 36
+    event = {"selection": {"points": [{"customdata": ["Kerala"]}]}}
+    assert state_from_map_selection(event) == "Kerala"
+
+
 def test_every_dashboard_section_renders_without_exception():
     app = AppTest.from_file(str(ROOT / "dashboard" / "app.py"), default_timeout=30).run()
     assert not app.exception
@@ -83,3 +102,13 @@ def test_every_dashboard_section_renders_without_exception():
         app.sidebar.radio[0].set_value(page)
         app.run()
         assert not app.exception, f"Dashboard section failed: {page}"
+        assert not app.error, f"Dashboard displayed an error on: {page}"
+    app.sidebar.radio[0].set_value("Workforce")
+    app.run()
+    app.selectbox[1].set_value("Kerala")
+    app.run()
+    assert not app.error and not app.exception
+    assert any("Kerala" in item.value for item in app.markdown)
+    app.sidebar.toggle[0].set_value(False)
+    app.run()
+    assert not app.error and not app.exception

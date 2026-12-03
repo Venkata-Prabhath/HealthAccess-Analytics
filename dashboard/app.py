@@ -10,6 +10,7 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parents[1]
 PROC = ROOT / "data" / "processed"
 REPORTS = ROOT / "reports"
+DARK_MODE = True
 
 st.set_page_config(
     page_title="HealthAccess Analytics",
@@ -124,6 +125,56 @@ def brand_header() -> None:
     )
 
 
+def apply_theme(dark_mode: bool) -> None:
+    global DARK_MODE
+    DARK_MODE = dark_mode
+    px.defaults.template = "plotly_dark" if dark_mode else "plotly_white"
+    px.defaults.color_discrete_sequence = (
+        ["#3fb950", "#79c0ff", "#d2a8ff", "#f2cc60", "#ff7b72"]
+        if dark_mode else ["#1a7f37", "#0969da", "#8250df", "#9a6700", "#cf222e"]
+    )
+    colors = {
+        "bg": "#0d1117", "surface": "#161b22", "surface2": "#21262d", "border": "#30363d",
+        "text": "#f0f6fc", "muted": "#c9d1d9", "subtle": "#a1aab4", "accent": "#2f81f7",
+        "green": "#3fb950", "note": "#3d2c10", "note_text": "#ffdf8a",
+    } if dark_mode else {
+        "bg": "#f6f8fa", "surface": "#ffffff", "surface2": "#eaeef2", "border": "#d0d7de",
+        "text": "#1f2328", "muted": "#424a53", "subtle": "#57606a", "accent": "#0969da",
+        "green": "#1a7f37", "note": "#fff8c5", "note_text": "#633c01",
+    }
+    st.markdown(
+        f"""<style>
+        .stApp {{ background:{colors['bg']} !important; color:{colors['text']} !important; }}
+        [data-testid="stHeader"] {{ background:{colors['bg']} !important; }}
+        [data-testid="stSidebar"] {{ background:{colors['bg']} !important; border-color:{colors['border']} !important; }}
+        .stApp p, .stApp li, .stApp label, .stApp [data-testid="stMarkdownContainer"] {{ color:{colors['muted']}; }}
+        .stApp h1, .stApp h2, .stApp h3, .stApp h4 {{ color:{colors['text']} !important; }}
+        [data-testid="stCaptionContainer"], [data-testid="stWidgetLabel"] {{ color:{colors['muted']} !important; }}
+        [data-testid="stMetric"] {{ background:{colors['surface']} !important; border-color:{colors['border']} !important; }}
+        [data-testid="stMetricLabel"] {{ color:{colors['muted']} !important; }}
+        [data-testid="stMetricValue"] {{ color:{colors['text']} !important; }}
+        [data-testid="stPlotlyChart"], [data-testid="stDataFrame"] {{ background:{colors['bg']} !important; border-color:{colors['border']} !important; }}
+        [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {{ color:{colors['muted']} !important; }}
+        [data-testid="stSidebar"] [role="radiogroup"] label {{ color:{colors['muted']} !important; }}
+        [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {{ background:{colors['surface2']} !important; border-color:{colors['accent']} !important; color:{colors['text']} !important; box-shadow:inset 3px 0 {colors['accent']} !important; }}
+        [data-testid="stSidebar"] [role="radiogroup"] label:hover {{ background:{colors['surface2']} !important; color:{colors['text']} !important; }}
+        [data-baseweb="select"] > div, [data-baseweb="input"] > div, [data-baseweb="textarea"] > div {{ background:{colors['surface']} !important; border-color:{colors['border']} !important; color:{colors['text']} !important; }}
+        [data-baseweb="select"] *, [data-baseweb="input"] input {{ color:{colors['text']} !important; }}
+        .brandbar, .sidebar-brand, .developer-credit {{ background:{colors['surface']} !important; border-color:{colors['border']} !important; color:{colors['muted']} !important; }}
+        .brand-title, .sidebar-brand strong {{ color:{colors['text']} !important; }}
+        .brand-subtitle, .sidebar-brand small {{ color:{colors['muted']} !important; }}
+        .brand-access, .developer-credit strong {{ color:{colors['green']} !important; }}
+        .brand-analytics {{ color:{colors['accent']} !important; }}
+        .brand-location {{ background:{colors['surface2']} !important; border-color:{colors['border']} !important; color:{colors['text']} !important; }}
+        .hero, .visual-card {{ background:{colors['surface']} !important; border-color:{colors['border']} !important; color:{colors['text']} !important; }}
+        .hero h1, .visual-card-title {{ color:{colors['text']} !important; }}
+        .hero p, .visual-card-caption {{ color:{colors['muted']} !important; }}
+        .note {{ background:{colors['note']} !important; border-color:{colors['border']} !important; color:{colors['note_text']} !important; }}
+        </style>""",
+        unsafe_allow_html=True,
+    )
+
+
 @st.cache_data(show_spinner=False)
 def load_csv(name: str) -> pd.DataFrame:
     path = PROC / name
@@ -214,6 +265,10 @@ def district_indicator_points(hmis: pd.DataFrame, indicator: str) -> pd.DataFram
 
 
 def district_map_figure(points: pd.DataFrame, indicator: str):
+    dark = DARK_MODE
+    land = "#161b22" if dark else "#eaeef2"
+    ocean = "#0d1117" if dark else "#f6f8fa"
+    border = "#30363d" if dark else "#d0d7de"
     fig = px.scatter_geo(
         points,
         lat="latitude",
@@ -221,7 +276,7 @@ def district_map_figure(points: pd.DataFrame, indicator: str):
         size="reported_count",
         color="reported_count",
         size_max=22,
-        color_continuous_scale=["#1f6feb", "#3fb950", "#a5d6ff"],
+        color_continuous_scale=["#1f6feb", "#3fb950", "#a5d6ff"] if dark else ["#bfdbfe", "#2da44e", "#0969da"],
         hover_name="geography_standardized",
         hover_data={"reported_count": ":,.0f", "latitude": False, "longitude": False, "district_reference_name": False},
         labels={"reported_count": "Reported count"},
@@ -230,15 +285,15 @@ def district_map_figure(points: pd.DataFrame, indicator: str):
     fig.update_traces(marker_line_color="#e6edf3", marker_line_width=0.8, opacity=0.9)
     fig.update_geos(
         scope="asia", fitbounds="locations", visible=False,
-        showland=True, landcolor="#161b22", showocean=True, oceancolor="#0d1117",
-        showcountries=True, countrycolor="#30363d", showcoastlines=True, coastlinecolor="#484f58",
-        bgcolor="#0d1117", projection_type="mercator",
+        showland=True, landcolor=land, showocean=True, oceancolor=ocean,
+        showcountries=True, countrycolor=border, showcoastlines=True, coastlinecolor=border,
+        bgcolor=ocean, projection_type="mercator",
     )
     fig.update_layout(
-        template="plotly_dark", height=500, margin=dict(l=0, r=0, t=52, b=0),
-        paper_bgcolor="#0d1117", plot_bgcolor="#0d1117",
-        coloraxis_colorbar=dict(title="Reported<br>count", tickformat=",.0f", bgcolor="#161b22", outlinecolor="#30363d"),
-        font=dict(color="#e6edf3"),
+        template="plotly_dark" if dark else "plotly_white", height=500, margin=dict(l=0, r=0, t=52, b=0),
+        paper_bgcolor=ocean, plot_bgcolor=ocean,
+        coloraxis_colorbar=dict(title="Reported<br>count", tickformat=",.0f", bgcolor=land, outlinecolor=border),
+        font=dict(color="#f0f6fc" if dark else "#1f2328"),
     )
     return fig
 
@@ -284,7 +339,7 @@ def overview(hmis: pd.DataFrame) -> None:
         with map_col:
             st.markdown('<div class="visual-card"><div class="visual-card-title">District reference-point map</div><div class="visual-card-caption">Marker size and color show the selected reported count ? not facility locations</div></div>', unsafe_allow_html=True)
             if not points.empty:
-                st.plotly_chart(district_map_figure(points, indicator), width="stretch", config={"displayModeBar": False})
+                st.plotly_chart(district_map_figure(points, indicator), width="stretch", theme=None, config={"displayModeBar": False})
             else:
                 st.info("No matching district counts and map reference points are available for this indicator.")
         with rank_col:
@@ -295,7 +350,7 @@ def overview(hmis: pd.DataFrame) -> None:
                              labels={"reported_count": "Reported count", "geography_standardized": "District"})
                 fig.update_traces(marker_color="#3fb950", textposition="outside", cliponaxis=False)
                 fig.update_layout(height=500, margin=dict(l=4, r=28, t=24, b=8), showlegend=False, yaxis_title=None, xaxis_title="Reported count")
-                st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
+                st.plotly_chart(fig, width="stretch", theme=None, config={"displayModeBar": False})
     st.caption("Map uses district reference coordinates from Open Admin Data (CC BY 4.0). Points are approximate district reference locations, not district boundaries, healthcare facilities, coverage areas or travel routes. HMIS period: provisional FY 2019?20, April?September per source header.")
 
     section_title("Infrastructure snapshot", "State totals from separate source vintages; no cross-period totals are combined.")
@@ -306,7 +361,7 @@ def overview(hmis: pd.DataFrame) -> None:
                          title="Tamil Nadu rural facilities ? March 2017 and 2018",
                          labels={"facility": "Facility type", "count": "Reported facilities", "year": "Reference year"})
             fig.update_layout(height=370, margin=dict(l=8, r=8, t=56, b=8), legend_title_text="")
-            st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
+            st.plotly_chart(fig, width="stretch", theme=None, config={"displayModeBar": False})
     with right:
         feature_path = REPORTS / "gap_analysis" / "state_facility_gap_measures.csv"
         if feature_path.exists():
@@ -320,7 +375,7 @@ def overview(hmis: pd.DataFrame) -> None:
                              labels={"availability": "Available facilities (%)", "indicator": "Reported capability"})
                 fig.update_traces(marker_color="#79c0ff", textposition="outside", cliponaxis=False)
                 fig.update_layout(height=370, margin=dict(l=8, r=36, t=56, b=8), xaxis_range=[0, 112])
-                st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
+                st.plotly_chart(fig, width="stretch", theme=None, config={"displayModeBar": False})
 
     with st.expander("Data periods and interpretation", expanded=False):
         st.markdown("""
@@ -359,7 +414,7 @@ def district_analysis(hmis: pd.DataFrame) -> None:
         fig = px.bar(selected.dropna(subset=["reported_count"]), x="indicator", y="reported_count",
                      title=f"Reported HMIS counts for {district}",
                      labels={"indicator": "Indicator", "reported_count": "Reported count"})
-        st.plotly_chart(fig, width="stretch")
+        st.plotly_chart(fig, width="stretch", theme=None)
     with st.expander("Source values and reporting status"):
         st.dataframe(selected[["indicator", "reporting_period_raw", "value_raw", "value_parse_status", "source_file"]], width="stretch", hide_index=True)
     st.caption("The state aggregate and district sum may not reconcile. Do not infer district service adequacy from absolute counts.")
@@ -372,7 +427,7 @@ def infrastructure() -> None:
         fig = px.bar(facilities, x="facility", y="count", color="year", barmode="group",
                      title="SC / PHC / CHC counts, Tamil Nadu",
                      labels={"facility": "Facility type", "count": "Reported count", "year": "Reference year"})
-        st.plotly_chart(fig, width="stretch")
+        st.plotly_chart(fig, width="stretch", theme=None)
     feature = load_csv("state_facility_gap_measures.csv")
     # The phase 4 table is a report artifact outside processed; load it from reports.
     path = REPORTS / "gap_analysis" / "state_facility_gap_measures.csv"
@@ -386,23 +441,13 @@ def infrastructure() -> None:
                      title="Reported PHC and CHC capabilities in Tamil Nadu (RHS 2018 table family)",
                      labels={"indicator": "Capability", "available_pct": "Available facilities (%)"})
         fig.update_layout(yaxis_range=[0, 100], xaxis_tickangle=-20)
-        st.plotly_chart(fig, width="stretch")
+        st.plotly_chart(fig, width="stretch", theme=None)
         st.dataframe(tn[["indicator", "denominator", "available_count", "calculated_availability_pct", "calculated_gap_count", "source_file"]], width="stretch", hide_index=True)
     st.info("SC/PHC/CHC counts are 2017–2018 state totals. Calculated capability complements describe the source denominator; they are not district-level gaps or normative targets.")
 
 
-def workforce() -> None:
-    section_title("Workforce analysis", "Role counts are state totals; the shortage table includes only two roles with clearly identified 2018 requirement/vacancy fields.")
-    state_options = ["Tamil Nadu"]
-    for name in ["Comparative_Statement_14_clean.csv", "Comparative_Statement_15_clean.csv"]:
-        frame = load_csv(name)
-        if not frame.empty and "state_standardized" in frame:
-            state_values = frame["state_standardized"].replace("", pd.NA).dropna().tolist()
-            state_values = [value for value in state_values if not value.strip().casefold().startswith("all india")]
-            state_options = sorted(set(state_options) | set(state_values))
-    state = st.selectbox("Select state/UT", state_options, index=state_options.index("Tamil Nadu"))
-    records = []
-    specs = [
+def workforce_role_specs():
+    return [
         ("Comparative_Statement_14_clean.csv", [
             ("ANM at Sub Centre & PHC", "ANM at Sub Center & PHC - March, 2017", "ANM at Sub Center & PHC - March, 2018"),
             ("Doctors at PHC", "Doctors at PHC - March, 2017", "Doctors at PHC - March, 2018"),
@@ -415,34 +460,179 @@ def workforce() -> None:
             ("Nursing Staff at PHCs & CHCs", "Nursing Staff at PHCs & CHCs - March, 2017", "Nursing Staff at PHCs & CHCs - March, 2018"),
         ]),
     ]
-    for file_name, role_specs in specs:
+
+
+STATE_NAME_ALIASES = {
+    "Jammu & Kashmir": "Jammu and Kashmir",
+    "A& N Islands": "Andaman and Nicobar Islands",
+    "D & N Haveli": "Dadra and Nagar Haveli",
+    "Daman & Diu": "Daman and Diu",
+}
+STATE_LABELS = {
+    "Andaman and Nicobar Islands":"AN", "Andhra Pradesh":"AP", "Arunachal Pradesh":"AR", "Assam":"AS",
+    "Bihar":"BR", "Chandigarh":"CH", "Chhattisgarh":"CG", "Dadra and Nagar Haveli":"DN",
+    "Daman and Diu":"DD", "Delhi":"DL", "Goa":"GA", "Gujarat":"GJ", "Haryana":"HR",
+    "Himachal Pradesh":"HP", "Jammu & Kashmir":"JK", "Jharkhand":"JH", "Karnataka":"KA",
+    "Kerala":"KL", "Lakshadweep":"LD", "Madhya Pradesh":"MP", "Maharashtra":"MH",
+    "Manipur":"MN", "Meghalaya":"ML", "Mizoram":"MZ", "Nagaland":"NL", "Odisha":"OD",
+    "Puducherry":"PY", "Punjab":"PB", "Rajasthan":"RJ", "Sikkim":"SK", "Tamil Nadu":"TN",
+    "Telangana":"TS", "Tripura":"TR", "Uttar Pradesh":"UP", "Uttarakhand":"UK", "West Bengal":"WB",
+}
+
+
+def workforce_state_map_data(measure: str) -> pd.DataFrame:
+    records = []
+    all_states = set()
+    selected_column = None
+    for file_name, specs in workforce_role_specs():
+        frame = load_csv(file_name)
+        if frame.empty:
+            continue
+        states = frame["state_standardized"].astype("string")
+        frame = frame.loc[~states.str.strip().str.casefold().str.startswith("all india", na=False)].copy()
+        all_states.update(frame["state_standardized"].dropna().tolist())
+        for label, _col17, col18 in specs:
+            if label == measure:
+                selected_column = col18
+                subset = frame[["state_standardized", col18]].copy()
+                subset["reported_count"] = numeric(subset[col18])
+                records.append(subset[["state_standardized", "reported_count"]])
+    if not all_states:
+        return pd.DataFrame()
+    points = pd.read_csv(ROOT / "data" / "processed" / "geography" / "india_state_reference_points.csv")
+    states = pd.DataFrame({"state_standardized": sorted(all_states)})
+    states["map_name"] = states["state_standardized"].replace(STATE_NAME_ALIASES)
+    merged = states.merge(points, left_on="map_name", right_on="state_reference_name", how="left", validate="one_to_one")
+    metric_rows = pd.concat(records, ignore_index=True) if records else pd.DataFrame(columns=["state_standardized", "reported_count"])
+    metric_rows = metric_rows.drop_duplicates("state_standardized", keep="first")
+    merged = merged.merge(metric_rows, on="state_standardized", how="left", validate="one_to_one")
+    merged["map_label"] = merged["state_standardized"].map(STATE_LABELS).fillna(merged["state_standardized"].str[:2].str.upper())
+    merged["has_reported_value"] = merged["reported_count"].notna()
+    merged["marker_size"] = merged["reported_count"].clip(lower=0).pow(.25).fillna(7).clip(lower=7, upper=22)
+    merged["measure"] = measure
+    return merged
+
+
+def state_workforce_map_figure(data: pd.DataFrame):
+    dark = DARK_MODE
+    border = "#30363d" if dark else "#d0d7de"
+    land = "#161b22" if dark else "#eaeef2"
+    ocean = "#0d1117" if dark else "#f6f8fa"
+    reported = data.loc[data["has_reported_value"]]
+    missing = data.loc[~data["has_reported_value"]]
+    fig = px.scatter_geo(
+        reported, lat="latitude", lon="longitude", color="reported_count", size="marker_size", size_max=23,
+        color_continuous_scale=["#1f6feb", "#3fb950", "#a5d6ff"] if dark else ["#bfdbfe", "#2da44e", "#0969da"],
+        hover_name="state_standardized", custom_data=["state_standardized"],
+        hover_data={"reported_count": ":,.0f", "latitude": False, "longitude": False, "marker_size": False, "map_label": False, "has_reported_value": False, "state_reference_name": False},
+        labels={"reported_count": "In-position staff"},
+    )
+    fig.update_traces(mode="markers+text", text=reported["map_label"], textposition="top center", textfont=dict(size=9), marker_line_color=land, marker_line_width=1, selector={"type":"scattergeo"})
+    if not missing.empty:
+        import plotly.graph_objects as go
+        fig.add_trace(go.Scattergeo(
+            lat=missing["latitude"], lon=missing["longitude"], mode="markers+text", text=missing["map_label"],
+            textposition="top center", textfont=dict(size=9, color="#8b949e" if dark else "#57606a"),
+            customdata=missing[["state_standardized"]].to_numpy(), name="No value reported",
+            marker=dict(size=9, color="#8b949e" if dark else "#8c959f", line=dict(width=1, color=land)),
+            hovertemplate="%{customdata[0]}<br>No value reported for this measure<extra></extra>",
+        ))
+    fig.update_geos(
+        scope="asia", fitbounds="locations", visible=False, showland=True, landcolor=land,
+        showocean=True, oceancolor=ocean, showcountries=True, countrycolor=border,
+        showcoastlines=True, coastlinecolor=border, bgcolor=ocean, projection_type="mercator",
+    )
+    fig.update_layout(
+        template="plotly_dark" if dark else "plotly_white", clickmode="event+select", height=510,
+        margin=dict(l=0, r=0, t=16, b=0), paper_bgcolor=ocean, plot_bgcolor=ocean,
+        coloraxis_colorbar=dict(title="Staff in<br>position", tickformat=",.0f", bgcolor=land, outlinecolor=border),
+        font=dict(color="#f0f6fc" if dark else "#1f2328"), legend=dict(orientation="h", yanchor="bottom", y=0.01, x=0.02),
+    )
+    return fig
+
+
+def state_from_map_selection(event) -> str | None:
+    selection = getattr(event, "selection", None)
+    if selection is None and hasattr(event, "get"):
+        selection = event.get("selection", {})
+    if not selection:
+        return None
+    points = selection.get("points", []) if hasattr(selection, "get") else []
+    if not points:
+        return None
+    custom = points[-1].get("customdata")
+    if isinstance(custom, (list, tuple)) and custom:
+        return str(custom[0])
+    return str(custom) if custom else None
+
+
+def workforce() -> None:
+    section_title("State workforce analysis", "Click a state marker on the map to select it. The table and charts use the source-reported March 2017 and 2018 workforce counts.")
+    metric_labels = [label for _file, specs in workforce_role_specs() for label, _c17, _c18 in specs]
+    metric = st.selectbox("Color and size map by", metric_labels, index=metric_labels.index("Doctors at PHC"), key="workforce_map_measure")
+    map_data = workforce_state_map_data(metric)
+    if map_data.empty:
+        st.warning("State workforce reference data is unavailable.")
+        return
+    map_col, result_col = st.columns([1.25, .9], gap="large")
+    with map_col:
+        st.markdown('<div class="visual-card"><div class="visual-card-title">India ? state workforce map</div><div class="visual-card-caption">Click a labeled point to load that state?s analysis ? marker color and size show reported headcount</div></div>', unsafe_allow_html=True)
+        map_event = st.plotly_chart(
+            state_workforce_map_figure(map_data), width="stretch", theme=None, key="workforce_state_map",
+            on_select="rerun", selection_mode="points", config={"displayModeBar": False},
+            alt="Interactive India map with selectable state and union territory reference points colored by reported workforce headcount.",
+        )
+        clicked_state = state_from_map_selection(map_event)
+        if clicked_state and clicked_state != st.session_state.get("_last_workforce_map_state"):
+            st.session_state["_last_workforce_map_state"] = clicked_state
+            st.session_state["workforce_state_select"] = clicked_state
+    state_options = sorted(map_data["state_standardized"].dropna().unique().tolist())
+    current_state = st.session_state.get("workforce_state_select", "Tamil Nadu")
+    selected_index = state_options.index(current_state) if current_state in state_options else (state_options.index("Tamil Nadu") if "Tamil Nadu" in state_options else 0)
+    with result_col:
+        state = st.selectbox("Selected state/UT", state_options, index=selected_index, key="workforce_state_select")
+        st.markdown(f"### {state}")
+        st.caption("Historical state total ? not adjusted for population or facility workload")
+        selected_metric = map_data.loc[map_data["state_standardized"].eq(state), "reported_count"]
+        if not selected_metric.empty and pd.notna(selected_metric.iloc[0]):
+            st.metric(metric, intfmt(selected_metric.iloc[0]), help="March 2018 staff in position from the source table; absolute count, not a population-adjusted rate.")
+        else:
+            st.info(f"{metric} is not reported for {state} in the available source table.")
+        st.markdown("**What the map shows**")
+        st.caption("Map points are state reference locations, not health facilities. Gray markers mean this selected measure is unavailable in the source.")
+
+    records = []
+    for file_name, specs in workforce_role_specs():
         frame = load_csv(file_name)
         row = frame.loc[frame["state_standardized"].eq(state)]
         if row.empty:
             continue
         row = row.iloc[0]
-        for label, c17, c18 in role_specs:
-            for year, col in ((2017, c17), (2018, c18)):
+        for label, col17, col18 in specs:
+            for year, col in ((2017, col17), (2018, col18)):
                 records.append({"role": label, "year": year, "value": pd.to_numeric(row[col], errors="coerce")})
     data = pd.DataFrame(records)
     if not data.empty:
+        section_title(f"{state} ? reported staff in position", "Role groups cover different facility scopes; compare each role across years, not against other roles as a combined total.")
         fig = px.bar(data, x="role", y="value", color="year", barmode="group",
-                     title=f"{state}: healthcare workforce reported in position",
-                     labels={"role": "Role and facility scope", "value": "Staff in position", "year": "Reference year"})
-        fig.update_layout(xaxis_tickangle=-25)
-        st.plotly_chart(fig, width="stretch")
+                     title=f"Workforce in position ? {state} ? March 2017 and 2018",
+                     labels={"role": "Role and facility scope", "value": "Reported staff in position", "year": "Reference year"})
+        fig.update_layout(xaxis_tickangle=-25, height=420, margin=dict(l=8, r=8, t=56, b=8), legend_title_text="")
+        st.plotly_chart(fig, width="stretch", theme=None, config={"displayModeBar": False})
         pivot = data.pivot(index="role", columns="year", values="value").reset_index()
         pivot.columns = [str(column) for column in pivot.columns]
         st.dataframe(pivot, width="stretch", hide_index=True)
+    else:
+        st.info(f"No workforce rows are available for {state}.")
     shortages_path = REPORTS / "gap_analysis" / "state_workforce_shortage_measures.csv"
     if shortages_path.exists():
         shortage = pd.read_csv(shortages_path, dtype="string", keep_default_na=False)
         shortage = shortage.loc[shortage["state"].eq(state)].copy()
         if not shortage.empty:
-            st.markdown("**March 2018 vacancy measures where all required inputs are present**")
+            st.markdown("**Reported vacancies and shortfalls ? March 2018**")
             shortage["vacancy_rate_pct_of_sanctioned"] = numeric(shortage["vacancy_rate_pct_of_sanctioned"])
             st.dataframe(shortage[["role_and_scope", "required", "sanctioned", "in_position", "vacant_reported", "vacancy_rate_pct_of_sanctioned", "shortfall_reported", "shortfall_rate_pct_of_required"]], width="stretch", hide_index=True)
-    st.caption("Vacancy rate = reported vacant posts ÷ sanctioned posts. Source asterisks and missing shortfall values remain unavailable.")
+    st.caption("Vacancy rate = reported vacant posts ? sanctioned posts. Source asterisks and missing shortfall values remain unavailable. Map reference coordinates: Open Admin Data, CC BY 4.0.")
 
 
 def accessibility() -> None:
@@ -467,7 +657,7 @@ def accessibility() -> None:
     fig = px.bar(data, x="facility", y="rural_population_per_facility", text_auto=True,
                  title=f"{state}: average rural population covered per facility (Census 2011)",
                  labels={"facility": "Facility type", "rural_population_per_facility": "Rural population covered"})
-    st.plotly_chart(fig, width="stretch")
+    st.plotly_chart(fig, width="stretch", theme=None)
     if not area.empty:
         arow = area.loc[area["state_standardized"].eq(state)]
         if not arow.empty:
@@ -500,7 +690,7 @@ def utilization(hmis: pd.DataFrame) -> None:
                  title=f"{chosen} by historical district label — {period}",
                  labels={"geography_standardized": "District", "value": "Reported count"})
     fig.update_layout(xaxis_tickangle=-45)
-    st.plotly_chart(fig, width="stretch")
+    st.plotly_chart(fig, width="stretch", theme=None)
     present = int(source["value"].notna().sum())
     st.caption(f"{present} district values present. Source file(s): {', '.join(sorted(source['source_file'].unique()))}. Counts are not population-adjusted.")
     with st.expander("Indicator data"):
@@ -527,7 +717,7 @@ def ml_insights() -> None:
                      title="State capability clusters projected onto first two principal components",
                      labels={"cluster_label": "Cluster (arbitrary ID)"}, hover_data=["state", "cluster_method"])
     fig.update_traces(textposition="top center")
-    st.plotly_chart(fig, width="stretch")
+    st.plotly_chart(fig, width="stretch", theme=None)
     if profiles_path.exists():
         profiles = pd.read_csv(profiles_path)
         st.dataframe(profiles, width="stretch", hide_index=True)
@@ -562,6 +752,8 @@ def sources_methodology() -> None:
 
 
 def main() -> None:
+    dark_mode = st.sidebar.toggle("Dark theme", value=True, key="theme_dark_mode", help="Switch the dashboard text, cards, charts and maps between dark and light palettes.")
+    apply_theme(dark_mode)
     brand_header()
     st.sidebar.markdown('<div class="sidebar-brand"><span class="mark">❤️</span><div><strong>HealthAccess</strong><small>Analytics · Tamil Nadu</small></div></div>', unsafe_allow_html=True)
     st.sidebar.markdown('<div class="nav-eyebrow">PROJECT NAVIGATION</div>', unsafe_allow_html=True)
