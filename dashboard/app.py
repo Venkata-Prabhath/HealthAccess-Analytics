@@ -255,10 +255,13 @@ def district_map_figure(points: pd.DataFrame, indicator: str):
         bgcolor=ocean, projection_type="mercator",
     )
     fig.update_layout(
-        template="plotly_dark" if dark else "plotly_white", height=500, margin=dict(l=0, r=0, t=52, b=0),
-        paper_bgcolor=ocean, plot_bgcolor=ocean,
+        template="plotly_white",  # Hardcoded light theme - no dark mode
+        height=500,
+        margin=dict(l=0, r=0, t=52, b=0),
+        paper_bgcolor=ocean,
+        plot_bgcolor=ocean,
         coloraxis_colorbar=dict(title="Reported<br>count", tickformat=",.0f", bgcolor=land, outlinecolor=border),
-        font=dict(color="#f0f6fc" if dark else "#1f2328"),
+        font=dict(color="#1f2328"),
     )
     return fig
 
@@ -397,12 +400,15 @@ def india_state_map_figure(data: pd.DataFrame, metric: str):
         bgcolor=ocean, projection_type="mercator",
     )
     fig.update_layout(
-        template="plotly_dark" if dark else "plotly_white",
-        clickmode="event+select", height=540, margin=dict(l=0, r=0, t=18, b=0),
-        paper_bgcolor=layout["ocean"], plot_bgcolor=layout["ocean"],
-        coloraxis_colorbar=dict(title=metric, tickformat=",.0f", bgcolor=layout["land"],
-                                outlinecolor=layout["border"], thickness=12),
-        font=dict(color=layout["text"]),
+        template="plotly_white",  # Hardcoded light theme - no dark mode
+        clickmode="event+select",
+        height=540,
+        margin=dict(l=0, r=0, t=18, b=0),
+        paper_bgcolor=ocean,
+        plot_bgcolor=ocean,
+        coloraxis_colorbar=dict(title=metric, tickformat=",.0f", bgcolor=land,
+                                outlinecolor=border, thickness=12),
+        font=dict(color="#1f2328"),
         legend=dict(orientation="h", yanchor="bottom", y=0.01, x=0.02),
     )
     return fig
