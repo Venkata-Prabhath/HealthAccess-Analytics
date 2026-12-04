@@ -37,7 +37,7 @@ st.markdown(
 
 
 px.defaults.template = "plotly_dark"
-px.defaults.color_discrete_sequence = ["#23d6c5", "#39a8ff", "#b28cff", "#ffc46b", "#ff7893"]
+px.defaults.color_discrete_sequence = ["#4ecf9d", "#e8a13d", "#7cc7e8", "#d9b8ff", "#ff8f7a"]
 
 st.markdown(
     """
@@ -74,38 +74,66 @@ st.markdown(
     .note { background:#302b1c; color:#fff0c8; border:1px solid #8b7134; border-left:4px solid #e3b64f; padding:.8rem 1rem; border-radius:10px; }
     .developer-credit { position:fixed; bottom:1.1rem; left:1rem; width:calc(var(--sidebar-width, 21rem) - 2rem); padding:.85rem 1rem; border:1px solid #1d4d60; border-radius:12px; background:rgba(8,26,40,.96); color:#98afbf; font-size:.8rem; z-index:999; box-shadow:0 8px 22px rgba(0,0,0,.24); }
     .developer-credit strong { color:#30e1b0; letter-spacing:.12em; text-shadow:0 0 12px rgba(48,225,176,.34); }
-    /* GitHub Dark inspired surfaces and navigation */
-    .stApp { background:#0d1117; color:#e6edf3; }
-    [data-testid="stHeader"] { background:rgba(13,17,23,.96); }
-    [data-testid="stSidebar"] { background:#010409; border-right:1px solid #30363d; }
-    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p { color:#8b949e; }
+    /* === HealthAccess clinical theme (teal ink / ivory / amber) === */
+    :root {
+      --ha-bg:#0b2226; --ha-bg2:#0e2a2f; --ha-panel:#103135; --ha-panel2:#143a3f;
+      --ha-border:#1e545c; --ha-text:#f2efe4; --ha-muted:#a5c4c3; --ha-subtle:#7fa5a4;
+      --ha-accent:#e8a13d; --ha-green:#4ecf9d; --ha-blue:#7cc7e8;
+    }
+    .stApp { background:radial-gradient(ellipse at 20% -10%, #14393f 0%, var(--ha-bg) 42%, #081a1e 100%) !important; color:var(--ha-text) !important; }
+    [data-testid="stHeader"] { background:rgba(8,26,30,.92) !important; }
+    .block-container { padding-top:.9rem; padding-bottom:2.6rem; max-width:1600px; }
+    [data-testid="stSidebar"] { background:linear-gradient(180deg,#0d2a2e 0%,#091e23 100%) !important; border-right:1px solid var(--ha-border) !important; }
+    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p { color:var(--ha-muted) !important; }
     [data-testid="stSidebar"] [role="radiogroup"] { gap:.3rem; }
-    [data-testid="stSidebar"] [role="radiogroup"] label { min-height:2.45rem; border:1px solid transparent; border-radius:7px; padding:.42rem .7rem; margin:.12rem 0; color:#c9d1d9; }
-    [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) { background:rgba(31,111,235,.14); border-color:#1f6feb; color:#f0f6fc; box-shadow:inset 3px 0 #2f81f7; }
-    [data-testid="stSidebar"] [role="radiogroup"] label:hover { background:#161b22; border-color:#30363d; color:#f0f6fc; }
-    [data-testid="stMetric"] { background:#161b22; border:1px solid #30363d; box-shadow:none; }
-    [data-testid="stMetricLabel"], [data-testid="stCaptionContainer"] { color:#8b949e; }
-    [data-testid="stMetricValue"] { color:#e6edf3; }
-    [data-testid="stPlotlyChart"], [data-testid="stDataFrame"] { background:#0d1117; border-color:#30363d; }
-    .brandbar { background:#010409; border-color:#30363d; box-shadow:0 8px 24px rgba(1,4,9,.45); }
-    .brand-title { color:#e6edf3; }
-    .brand-access { color:#3fb950; }
-    .brand-analytics { color:#79c0ff; }
-    .brand-subtitle { color:#8b949e; }
-    .brand-location { background:#161b22; border-color:#30363d; color:#c9d1d9; }
-    .hero { background:linear-gradient(120deg,#161b22,#111820); border:1px solid #30363d; box-shadow:none; }
-    .hero p { color:#8b949e; }
-    .note { background:#161b22; color:#c9d1d9; border:1px solid #30363d; border-left:4px solid #d29922; }
-    .sidebar-brand { display:flex; align-items:center; gap:.7rem; padding:.8rem .75rem; margin:.4rem 0 1rem; border:1px solid #30363d; border-radius:10px; background:#0d1117; }
+    [data-testid="stSidebar"] [role="radiogroup"] label { min-height:2.45rem; border:1px solid transparent; border-radius:9px; padding:.42rem .7rem; margin:.12rem 0; color:var(--ha-muted) !important; transition:background .18s ease, color .18s ease, border-color .18s ease; }
+    [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) { background:rgba(232,161,61,.13) !important; border-color:var(--ha-accent) !important; color:var(--ha-text) !important; box-shadow:inset 3px 0 var(--ha-accent) !important; }
+    [data-testid="stSidebar"] [role="radiogroup"] label:hover { background:var(--ha-panel) !important; border-color:var(--ha-border) !important; color:var(--ha-text) !important; }
+    [data-testid="stMetric"] { background:linear-gradient(150deg,var(--ha-panel),var(--ha-panel2)) !important; border:1px solid var(--ha-border) !important; border-radius:13px !important; box-shadow:0 8px 24px rgba(0,0,0,.22) !important; }
+    [data-testid="stMetricLabel"] { color:var(--ha-subtle) !important; }
+    [data-testid="stMetricValue"] { color:var(--ha-text) !important; }
+    [data-testid="stMetricDelta"] { color:var(--ha-green) !important; }
+    [data-testid="stPlotlyChart"], [data-testid="stDataFrame"] { background:var(--ha-bg2) !important; border:1px solid var(--ha-border) !important; border-radius:13px !important; }
+    [data-testid="stCaptionContainer"], [data-testid="stWidgetLabel"] { color:var(--ha-subtle) !important; }
+    [data-baseweb="select"] > div, [data-baseweb="input"] > div { background:var(--ha-panel) !important; border-color:var(--ha-border) !important; color:var(--ha-text) !important; }
+    [data-baseweb="popover"] [role="listbox"] { background:var(--ha-panel) !important; }
+    h1, h2, h3, h4 { color:var(--ha-text) !important; }
+    /* Brand bar */
+    .brandbar { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem 1.3rem; margin:0 0 1.15rem; border:1px solid var(--ha-border); border-radius:16px; background:linear-gradient(110deg,#0d2b30 0%,#11414a 70%,#155058 100%); box-shadow:0 10px 30px rgba(0,0,0,.28); }
+    .brand-lockup { display:flex; align-items:center; gap:.85rem; min-width:0; }
+    .brand-heart { position:relative; display:inline-flex; width:2.7rem; height:2.7rem; flex:0 0 2.7rem; align-items:center; justify-content:center; font-size:2.35rem; line-height:1; filter:drop-shadow(0 0 9px rgba(255,64,91,.4)); }
+    .brand-heart b { position:absolute; left:50%; top:48%; transform:translate(-50%,-50%); color:white; font:bold 1rem/1 Arial,sans-serif; text-shadow:0 1px 2px #ad1831; }
+    .brand-title { display:flex; align-items:baseline; gap:.5rem; flex-wrap:wrap; font-size:clamp(1.35rem,2.6vw,2.05rem); font-weight:800; letter-spacing:-.035em; color:var(--ha-text); }
+    .brand-access { display:inline-flex; color:var(--ha-green); position:relative; }
+    .brand-access span { display:inline-block; opacity:0; transform:translateY(9px); animation:accessReveal 4.6s cubic-bezier(.22,.8,.3,1) infinite; animation-delay:calc(var(--i) * .14s); }
+    @keyframes accessReveal { 0% { opacity:0; transform:translateY(9px); } 9%,42%,100% { opacity:1; transform:translateY(0); } }
+    .brand-access::after { content:""; position:absolute; left:0; bottom:-4px; height:2px; width:100%; border-radius:2px; background:linear-gradient(90deg,transparent,var(--ha-green),transparent); background-size:220% 100%; animation:accessSweep 4.6s ease-in-out infinite; }
+    @keyframes accessSweep { 0%,5% { background-position:120% 0; } 30%,55% { background-position:-20% 0; } 100% { background-position:-20% 0; } }
+    .brand-analytics { color:var(--ha-accent); }
+    .brand-subtitle { margin-top:.12rem; color:var(--ha-muted); font-size:.84rem; }
+    .brand-location { flex:0 0 auto; color:var(--ha-text); background:rgba(232,161,61,.1); border:1px solid var(--ha-border); border-radius:999px; padding:.48rem .85rem; font-size:.82rem; }
+    /* Section dossiers */
+    .dossier { display:flex; align-items:baseline; gap:.7rem; margin:1.4rem 0 .2rem; border-bottom:1px solid var(--ha-border); padding-bottom:.5rem; }
+    .dossier-no { color:var(--ha-accent); font-weight:800; font-size:.95rem; letter-spacing:.06em; }
+    .dossier-title { color:var(--ha-text); font-weight:750; font-size:1.32rem; letter-spacing:-.02em; }
+    /* Cards, hero, notes */
+    .visual-card { border:1px solid var(--ha-border); border-radius:13px; background:linear-gradient(160deg,var(--ha-panel),var(--ha-bg2)); padding:.75rem .8rem .25rem; }
+    .visual-card-title { color:var(--ha-text); font-weight:700; font-size:1rem; padding:.25rem .3rem .1rem; }
+    .visual-card-caption { color:var(--ha-subtle); font-size:.78rem; padding:.1rem .3rem .4rem; }
+    .hero { background:linear-gradient(115deg,rgba(13,43,48,.96),rgba(17,65,74,.85)); color:var(--ha-text); padding:1.35rem 1.55rem; border:1px solid var(--ha-border); border-radius:16px; margin-bottom:1rem; box-shadow:0 12px 30px rgba(0,0,0,.2); }
+    .hero h1 { margin:0; font-size:2rem; color:var(--ha-text) !important; }
+    .hero p { margin:.45rem 0 0 0; color:var(--ha-muted); }
+    .note { background:rgba(232,161,61,.08); color:var(--ha-text); border:1px solid var(--ha-border); border-left:4px solid var(--ha-accent); padding:.8rem 1rem; border-radius:10px; }
+    /* Sidebar brand + credit */
+    .sidebar-brand { display:flex; align-items:center; gap:.7rem; padding:.85rem .8rem; margin:.4rem 0 1rem; border:1px solid var(--ha-border); border-radius:12px; background:linear-gradient(140deg,#103135,#0d2a2e); }
     .sidebar-brand .mark { font-size:1.8rem; line-height:1; }
-    .sidebar-brand strong { color:#e6edf3; font-size:1rem; }
-    .sidebar-brand small { display:block; color:#8b949e; margin-top:.12rem; }
-    .nav-eyebrow { color:#6e7681; font-size:.68rem; font-weight:700; letter-spacing:.11em; padding:.55rem .75rem .25rem; }
-    .developer-credit { left:1rem; width:calc(var(--sidebar-width, 21rem) - 2rem); border-color:#30363d; background:#0d1117; color:#8b949e; box-shadow:none; }
-    .developer-credit strong { color:#3fb950; text-shadow:none; }
-    .visual-card { border:1px solid #30363d; border-radius:12px; background:#0d1117; padding:.7rem .7rem .2rem; }
-    .visual-card-title { color:#e6edf3; font-weight:650; font-size:1rem; padding:.3rem .35rem .1rem; }
-    .visual-card-caption { color:#8b949e; font-size:.78rem; padding:.1rem .35rem .4rem; }
+    .sidebar-brand strong { color:var(--ha-text); font-size:1rem; }
+    .sidebar-brand small { display:block; color:var(--ha-subtle); margin-top:.12rem; }
+    .nav-eyebrow { color:var(--ha-subtle); font-size:.68rem; font-weight:700; letter-spacing:.12em; padding:.55rem .75rem .25rem; }
+    .developer-credit { position:fixed; bottom:1.1rem; left:1rem; width:calc(var(--sidebar-width, 21rem) - 2rem); padding:.9rem 1rem; border:1px solid var(--ha-border); border-radius:12px; background:linear-gradient(150deg,#103135,#0b2226); color:var(--ha-muted); font-size:.8rem; z-index:999; box-shadow:0 8px 22px rgba(0,0,0,.26); }
+    .developer-credit strong { color:var(--ha-accent); letter-spacing:.12em; }
+    @media (max-width:700px) { .brandbar { align-items:flex-start; padding:.75rem; } .brand-location { display:none; } .brand-heart { width:2.1rem;height:2.1rem;flex-basis:2.1rem;font-size:1.9rem; } }
+    @media (prefers-reduced-motion:reduce) { .brand-access span, .brand-access::after { animation:none; opacity:1; transform:none; background-position:50% 0; } * { scroll-behavior:auto !important; } }
     @media (max-width:700px) { .brandbar { align-items:flex-start; padding:.7rem; } .brand-location { display:none; } .brand-heart { width:2.1rem;height:2.1rem;flex-basis:2.1rem;font-size:1.9rem; } }
     @media (prefers-reduced-motion:reduce) { .brand-access span { animation:none; opacity:1; transform:none; } * { scroll-behavior:auto !important; } }
     </style>
@@ -130,17 +158,17 @@ def apply_theme(dark_mode: bool) -> None:
     DARK_MODE = dark_mode
     px.defaults.template = "plotly_dark" if dark_mode else "plotly_white"
     px.defaults.color_discrete_sequence = (
-        ["#3fb950", "#79c0ff", "#d2a8ff", "#f2cc60", "#ff7b72"]
-        if dark_mode else ["#1a7f37", "#0969da", "#8250df", "#9a6700", "#cf222e"]
+        ["#4ecf9d", "#e8a13d", "#7cc7e8", "#d9b8ff", "#ff8f7a"]
+        if dark_mode else ["#127a52", "#b06f14", "#2b7ba8", "#7d4bb5", "#c2492f"]
     )
     colors = {
-        "bg": "#0d1117", "surface": "#161b22", "surface2": "#21262d", "border": "#30363d",
-        "text": "#f0f6fc", "muted": "#c9d1d9", "subtle": "#a1aab4", "accent": "#2f81f7",
-        "green": "#3fb950", "note": "#3d2c10", "note_text": "#ffdf8a",
+        "bg": "#0b2226", "surface": "#103135", "surface2": "#143a3f", "border": "#1e545c",
+        "text": "#f2efe4", "muted": "#a5c4c3", "subtle": "#7fa5a4", "accent": "#e8a13d",
+        "green": "#4ecf9d", "note": "#2a2416", "note_text": "#f4dfae",
     } if dark_mode else {
-        "bg": "#f6f8fa", "surface": "#ffffff", "surface2": "#eaeef2", "border": "#d0d7de",
-        "text": "#1f2328", "muted": "#424a53", "subtle": "#57606a", "accent": "#0969da",
-        "green": "#1a7f37", "note": "#fff8c5", "note_text": "#633c01",
+        "bg": "#f5f8f7", "surface": "#ffffff", "surface2": "#e6efed", "border": "#c3d6d2",
+        "text": "#122a2d", "muted": "#3d5a58", "subtle": "#54716e", "accent": "#b06f14",
+        "green": "#127a52", "note": "#fdf3dd", "note_text": "#6a4a08",
     }
     st.markdown(
         f"""<style>
@@ -198,10 +226,29 @@ def intfmt(value: object) -> str:
     return "Unavailable" if pd.isna(number) else f"{int(number):,}"
 
 
-def section_title(title: str, subtitle: str = "") -> None:
-    st.subheader(title)
+def section_title(title: str, subtitle: str = "", number: str = "") -> None:
+    if number:
+        st.markdown(
+            f'<div class="dossier"><span class="dossier-no">{number}</span>'
+            f'<span class="dossier-title">{title}</span></div>',
+            unsafe_allow_html=True,
+        )
+    else:
+        st.subheader(title)
     if subtitle:
         st.caption(subtitle)
+
+
+INDIA_MAP_LANDSCAPE = {
+    "dark": {"land": "#14393f", "ocean": "#0b2226", "border": "#1e545c", "text": "#f2efe4",
+             "seq": ["#e8a13d", "#e07b39", "#c2492f"], "missing": "#5f8483"},
+    "light": {"land": "#dceae7", "ocean": "#f5f8f7", "border": "#9dbcb6", "text": "#122a2d",
+              "seq": ["#e0a63f", "#cf6a2c", "#a83a26"], "missing": "#9db4b0"},
+}
+
+
+def india_map_layout(dark: bool) -> dict:
+    return INDIA_MAP_LANDSCAPE["dark" if dark else "light"]
 
 
 def get_tn_facility_metrics() -> pd.DataFrame:
@@ -298,6 +345,259 @@ def district_map_figure(points: pd.DataFrame, indicator: str):
     return fig
 
 
+INDIA_HOVER_STATE_ALIASES = {
+    "Jammu & Kashmir": "Jammu and Kashmir",
+    "A& N Islands": "Andaman and Nicobar Islands",
+    "D & N Haveli": "Dadra and Nagar Haveli",
+    "Daman & Diu": "Daman and Diu",
+}
+
+
+@st.cache_data(show_spinner=False)
+def india_state_analysis_data() -> pd.DataFrame:
+    """One row per state/UT with every measure used on the India map hover card."""
+    points_path = ROOT / "data" / "processed" / "geography" / "india_state_reference_points.csv"
+    if not points_path.exists():
+        return pd.DataFrame()
+    base = pd.read_csv(points_path).rename(columns={"state_reference_name": "map_name"})
+
+    staff = load_csv("Comparative_Statement_14_clean.csv")
+    if not staff.empty:
+        staff = staff.loc[~staff["state_standardized"].str.strip().str.casefold().str.startswith("all india", na=False)].copy()
+        staff["map_name"] = staff["state_standardized"].replace(INDIA_HOVER_STATE_ALIASES)
+        keep = staff[[
+            "map_name", "state_standardized",
+            "ANM at Sub Center & PHC - March, 2018",
+            "Doctors at PHC - March, 2018",
+            "Total Specialists at CHC - March, 2018",
+        ]]
+        base = base.merge(keep, on="map_name", how="left", validate="one_to_one")
+
+    shortages_path = REPORTS / "gap_analysis" / "state_workforce_shortage_measures.csv"
+    if shortages_path.exists():
+        shortage = pd.read_csv(shortages_path)
+        doctors = shortage.loc[shortage["role_and_scope"].eq("Doctors at PHCs"),
+                               ["state", "in_position", "vacancy_rate_pct_of_sanctioned"]]
+        doctors = doctors.rename(columns={
+            "state": "state_standardized",
+            "in_position": "doctors_in_position_reported",
+            "vacancy_rate_pct_of_sanctioned": "doctor_vacancy_pct",
+        })
+        base = base.merge(doctors, on="state_standardized", how="left", validate="one_to_one")
+
+    facility_path = REPORTS / "gap_analysis" / "state_facility_gap_measures.csv"
+    if facility_path.exists():
+        facility = pd.read_csv(facility_path)
+        phc24 = facility.loc[facility["indicator"].eq("24x7 PHCs"),
+                             ["geography", "calculated_availability_pct"]]
+        phc24 = phc24.rename(columns={
+            "geography": "state_standardized",
+            "calculated_availability_pct": "phc_24x7_availability_pct",
+        })
+        base = base.merge(phc24, on="state_standardized", how="left", validate="one_to_one")
+
+    coverage = load_csv("Health_Familiar_Statistics_2018_Table_43_clean.csv")
+    if not coverage.empty:
+        coverage = coverage.rename(columns={
+            "state_standardized": "state_standardized",
+            "Average Rural Population (Census 2011) covered by a - PHC": "rural_population_per_phc",
+        })
+        base = base.merge(coverage[["state_standardized", "rural_population_per_phc"]],
+                          on="state_standardized", how="left", validate="one_to_one")
+
+    radial = load_csv("Health_Familiar_Statistics_2018_Table_44_clean.csv")
+    if not radial.empty:
+        radial = radial.rename(columns={
+            "state_standardized": "state_standardized",
+            "Average Radial Distance (Kms) covered by a - PHC": "radial_distance_km_phc",
+        })
+        base = base.merge(radial[["state_standardized", "radial_distance_km_phc"]],
+                          on="state_standardized", how="left", validate="one_to_one")
+    return base
+
+
+def india_map_color_value(data: pd.DataFrame, metric: str) -> pd.Series:
+    return numeric(data[metric])
+
+
+def india_state_map_figure(data: pd.DataFrame, metric: str):
+    dark = DARK_MODE
+    layout = india_map_layout(dark)
+    colored = data.copy()
+    colored["color_value"] = india_map_color_value(colored, metric)
+
+    has_value = colored["color_value"].notna()
+    reported = colored.loc[has_value]
+    missing = colored.loc[~has_value]
+
+    fig = px.scatter_geo(
+        reported, lat="latitude", lon="longitude",
+        color="color_value", size="color_value",
+        size_max=26,
+        color_continuous_scale=layout["seq"],
+        hover_name="state_standardized",
+        custom_data=["state_standardized", "ANM at Sub Center & PHC - March, 2018",
+                     "Doctors at PHC - March, 2018", "Total Specialists at CHC - March, 2018",
+                     "doctor_vacancy_pct", "phc_24x7_availability_pct",
+                     "rural_population_per_phc", "radial_distance_km_phc", "color_value"],
+        labels={"color_value": metric},
+    )
+    fig.update_traces(
+        marker=dict(line=dict(width=1, color=layout["land"]), opacity=0.92,
+                    sizemode="area", sizeref=0),
+        selector={"type": "scattergeo"},
+        hovertemplate=(
+            "<b>%{customdata[0]}</b><br>"
+            "<span style='color:#e8a13d'>──────── analysts snapshot ────────</span><br>"
+            "ANMs (SC &amp; PHC), Mar 2018: %{customdata[1]:,.0f}<br>"
+            "Doctors at PHC, Mar 2018: %{customdata[2]:,.0f}<br>"
+            "Specialists at CHC, Mar 2018: %{customdata[3]:,.0f}<br>"
+            "Doctor vacancy rate: %{customdata[4]:.1f}%<br>"
+            "24x7 PHCs available: %{customdata[5]:.1f}%<br>"
+            "Rural population per PHC: %{customdata[6]:,.0f}<br>"
+            "Avg radial distance (PHC): %{customdata[7]:.1f} km<extra></extra>"
+        ),
+    )
+    if not missing.empty:
+        import plotly.graph_objects as go
+        fig.add_trace(go.Scattergeo(
+            lat=missing["latitude"], lon=missing["longitude"], mode="markers",
+            name="No value reported",
+            customdata=missing[["state_standardized"]].to_numpy(),
+            marker=dict(size=9, color=layout["missing"], line=dict(width=1, color=layout["land"])),
+            hovertemplate="%{customdata[0]}<br>This measure is not reported in the source<extra></extra>",
+        ))
+    fig.update_geos(
+        scope="asia", fitbounds="locations", visible=False,
+        showland=True, landcolor=layout["land"], showocean=True, oceancolor=layout["ocean"],
+        showcountries=True, countrycolor=layout["border"],
+        showcoastlines=True, coastlinecolor=layout["border"],
+        bgcolor=layout["ocean"], projection_type="mercator",
+    )
+    fig.update_layout(
+        template="plotly_dark" if dark else "plotly_white",
+        clickmode="event+select", height=540, margin=dict(l=0, r=0, t=18, b=0),
+        paper_bgcolor=layout["ocean"], plot_bgcolor=layout["ocean"],
+        coloraxis_colorbar=dict(title=metric, tickformat=",.0f", bgcolor=layout["land"],
+                                outlinecolor=layout["border"], thickness=12),
+        font=dict(color=layout["text"]),
+        legend=dict(orientation="h", yanchor="bottom", y=0.01, x=0.02),
+    )
+    return fig
+
+
+def analysis_read(state_row: pd.Series, metric: str) -> str:
+    """One-line plain-language read of where the selected state stands."""
+    if state_row.empty:
+        return "No data available for this state."
+    doc_vac = pd.to_numeric(state_row.get("doctor_vacancy_pct"), errors="coerce")
+    phc24 = pd.to_numeric(state_row.get("phc_24x7_availability_pct"), errors="coerce")
+    parts = []
+    if pd.notna(phc24):
+        if phc24 >= 85:
+            parts.append(f"{phc24:.0f}% of PHCs run 24x7 — strong round-the-clock coverage")
+        elif phc24 >= 60:
+            parts.append(f"{phc24:.0f}% of PHCs run 24x7 — moderate coverage, room to improve")
+        else:
+            parts.append(f"only {phc24:.0f}% of PHCs run 24x7 — a visible service gap")
+    if pd.notna(doc_vac):
+        if doc_vac <= 10:
+            parts.append(f"doctor vacancy is contained at {doc_vac:.0f}%")
+        elif doc_vac <= 30:
+            parts.append(f"doctor vacancy sits at {doc_vac:.0f}% of sanctioned posts")
+        else:
+            parts.append(f"doctor vacancy is high at {doc_vac:.0f}% of sanctioned posts")
+    if not parts:
+        return "Source tables do not report enough measures for this state to generate a read."
+    return ". ".join(parts).rstrip(".") + "."
+
+
+INDIA_MAP_METRICS = [
+    ("Doctors at PHC - March, 2018", "Doctors at PHC (Mar 2018)"),
+    ("ANM at Sub Center & PHC - March, 2018", "ANMs at SC & PHC (Mar 2018)"),
+    ("Total Specialists at CHC - March, 2018", "Specialists at CHC (Mar 2018)"),
+    ("doctor_vacancy_pct", "Doctor vacancy rate (%)"),
+    ("phc_24x7_availability_pct", "24x7 PHC availability (%)"),
+    ("rural_population_per_phc", "Rural population per PHC"),
+]
+
+
+def india_map() -> None:
+    section_title(
+        "India healthcare access map",
+        "Hover any state for its analyst snapshot; the map colors and sizes each state by the chosen measure.",
+        number="02",
+    )
+    data = india_state_analysis_data()
+    if data.empty:
+        st.warning("India state reference data is unavailable.")
+        return
+    labels = [label for _col, label in INDIA_MAP_METRICS]
+    default_label = "Doctors at PHC (Mar 2018)"
+    chosen_label = st.selectbox(
+        "Color the map by", labels,
+        index=labels.index(default_label) if default_label in labels else 0,
+        key="india_map_metric",
+    )
+    metric = next(col for col, label in INDIA_MAP_METRICS if label == chosen_label)
+
+    map_col, rank_col = st.columns([1.25, .9], gap="large")
+    with map_col:
+        st.markdown(
+            '<div class="visual-card"><div class="visual-card-title">State snapshot map</div>'
+            '<div class="visual-card-caption">Hover a state for staff in position, vacancies, facility availability and rural coverage — gray means the source does not report that measure</div></div>',
+            unsafe_allow_html=True,
+        )
+        st.plotly_chart(india_state_map_figure(data, metric), width="stretch", theme=None,
+                        config={"displayModeBar": False})
+    with rank_col:
+        st.markdown(
+            '<div class="visual-card"><div class="visual-card-title">Leading states on this measure</div>'
+            '<div class="visual-card-caption">Top 10 states by the selected reported value</div></div>',
+            unsafe_allow_html=True,
+        )
+        ranked = data.copy()
+        ranked["value"] = india_map_color_value(ranked, metric)
+        top = ranked.dropna(subset=["value"]).nlargest(10, "value").sort_values("value")
+        if not top.empty:
+            fig = px.bar(top, x="value", y="state_standardized", orientation="h", text_auto=".2s",
+                         labels={"value": chosen_label, "state_standardized": ""})
+            fig.update_traces(marker_color="#e8a13d" if DARK_MODE else "#b06f14",
+                              textposition="outside", cliponaxis=False)
+            fig.update_layout(height=470, margin=dict(l=4, r=30, t=18, b=8), showlegend=False)
+            st.plotly_chart(fig, width="stretch", theme=None, config={"displayModeBar": False})
+        else:
+            st.info("No numeric values reported for this measure.")
+
+    states = sorted(data["state_standardized"].dropna().unique().tolist())
+    current = "Tamil Nadu" if "Tamil Nadu" in states else states[0]
+    state = st.selectbox("State / UT detail", states,
+                         index=states.index(current), key="india_map_state_detail")
+    row = data.loc[data["state_standardized"].eq(state)]
+    if not row.empty:
+        row = row.iloc[0]
+        m1, m2, m3, m4 = st.columns(4)
+        m1.metric("Doctors at PHC", intfmt(row.get("Doctors at PHC - March, 2018")),
+                  help="March 2018 reported staff in position (absolute count).")
+        m2.metric("ANMs at SC & PHC", intfmt(row.get("ANM at Sub Center & PHC - March, 2018")),
+                  help="March 2018 reported staff in position (absolute count).")
+        m3.metric("Doctor vacancy", fmt_pct(row.get("doctor_vacancy_pct")),
+                  help="Vacant posts as % of sanctioned posts, Doctors at PHCs.")
+        m4.metric("24x7 PHCs", fmt_pct(row.get("phc_24x7_availability_pct")),
+                  help="PHCs reported functioning 24x7, as % of the source denominator.")
+        st.markdown(f"**Analyst read — {state}:** {analysis_read(row, metric)}")
+    st.caption(
+        "All values are historical reported counts from the March 2018 RHS family, not population-adjusted rates. "
+        "Map points are state reference locations (Open Admin Data, CC BY 4.0), not facility sites or boundaries. "
+        "Gray markers mean the source table does not report that measure for the state."
+    )
+
+
+def fmt_pct(value: object) -> str:
+    number = pd.to_numeric(value, errors="coerce")
+    return "Unavailable" if pd.isna(number) else f"{number:.1f}%"
+
+
 def overview(hmis: pd.DataFrame) -> None:
     st.markdown(
         '<div class="hero"><h1>Healthcare access, at a glance</h1><p>Tamil Nadu public health infrastructure and reported service activity, with every chart labeled by its source period.</p></div>',
@@ -388,7 +688,7 @@ def overview(hmis: pd.DataFrame) -> None:
 
 
 def district_analysis(hmis: pd.DataFrame) -> None:
-    section_title("District analysis", "Historical HMIS activity by the district labels used in the report. Values are counts, not rates.")
+    section_title("District analysis", "Historical HMIS activity by the district labels used in the report. Values are counts, not rates.", number="03")
     data = hmis.loc[(hmis["geography_level"].eq("district")) & (hmis["reporting_period_raw"].eq("2019-20"))].copy()
     if data.empty:
         st.warning("No district-level HMIS values are available.")
@@ -421,7 +721,7 @@ def district_analysis(hmis: pd.DataFrame) -> None:
 
 
 def infrastructure() -> None:
-    section_title("Healthcare infrastructure", "State-level facility and capability measures. District infrastructure fields are unavailable.")
+    section_title("Healthcare infrastructure", "State-level facility and capability measures. District infrastructure fields are unavailable.", number="04")
     facilities = get_tn_facility_metrics()
     if not facilities.empty:
         fig = px.bar(facilities, x="facility", y="count", color="year", barmode="group",
@@ -567,7 +867,7 @@ def state_from_map_selection(event) -> str | None:
 
 
 def workforce() -> None:
-    section_title("State workforce analysis", "Click a state marker on the map to select it. The table and charts use the source-reported March 2017 and 2018 workforce counts.")
+    section_title("State workforce analysis", "Click a state marker on the map to select it. The table and charts use the source-reported March 2017 and 2018 workforce counts.", number="05")
     metric_labels = [label for _file, specs in workforce_role_specs() for label, _c17, _c18 in specs]
     metric = st.selectbox("Color and size map by", metric_labels, index=metric_labels.index("Doctors at PHC"), key="workforce_map_measure")
     map_data = workforce_state_map_data(metric)
@@ -636,7 +936,7 @@ def workforce() -> None:
 
 
 def accessibility() -> None:
-    section_title("Healthcare accessibility", "Available access indicators are state-level rural estimates, not district maps or travel-time measures.")
+    section_title("Healthcare accessibility", "Available access indicators are state-level rural estimates, not district maps or travel-time measures.", number="06")
     frame = load_csv("Health_Familiar_Statistics_2018_Table_43_clean.csv")
     area = load_csv("Health_Familiar_Statistics_2018_Table_44_clean.csv")
     states = sorted(frame["state_standardized"].replace("", pd.NA).dropna().unique().tolist()) if not frame.empty else []
@@ -671,7 +971,7 @@ def accessibility() -> None:
 
 
 def utilization(hmis: pd.DataFrame) -> None:
-    section_title("Healthcare service utilization", "Compare district-level HMIS counts by indicator and reporting-period label; incomplete reports are not imputed.")
+    section_title("Healthcare service utilization", "Compare district-level HMIS counts by indicator and reporting-period label; incomplete reports are not imputed.", number="07")
     if hmis.empty:
         st.warning("HMIS files are unavailable.")
         return
@@ -698,7 +998,7 @@ def utilization(hmis: pd.DataFrame) -> None:
 
 
 def ml_insights() -> None:
-    section_title("Machine learning insights", "Exploratory state/UT clustering only. It does not predict future conditions or classify Tamil Nadu districts.")
+    section_title("Machine learning insights", "Exploratory state/UT clustering only. It does not predict future conditions or classify Tamil Nadu districts.", number="08")
     assignments_path = REPORTS / "ml" / "state_cluster_assignments.csv"
     evaluation_path = REPORTS / "ml" / "cluster_evaluation.csv"
     profiles_path = REPORTS / "ml" / "cluster_profiles.csv"
@@ -725,7 +1025,7 @@ def ml_insights() -> None:
 
 
 def sources_methodology() -> None:
-    section_title("Data sources and methodology", "Source periods and analytical restrictions used by this dashboard.")
+    section_title("Data sources and methodology", "Source periods and analytical restrictions used by this dashboard.", number="09")
     matrix = load_matrix()
     if not matrix.empty:
         search = st.text_input("Filter source inventory", placeholder="e.g. HMIS, 2018, hospital")
@@ -758,12 +1058,12 @@ def main() -> None:
     st.sidebar.markdown('<div class="sidebar-brand"><span class="mark">❤️</span><div><strong>HealthAccess</strong><small>Analytics · Tamil Nadu</small></div></div>', unsafe_allow_html=True)
     st.sidebar.markdown('<div class="nav-eyebrow">PROJECT NAVIGATION</div>', unsafe_allow_html=True)
     pages = [
-        "Overview", "District analysis", "Infrastructure", "Workforce",
+        "Overview", "India map", "District analysis", "Infrastructure", "Workforce",
         "Accessibility", "Service utilization", "Machine learning", "Sources & methodology",
     ]
     icons = {
-        "Overview": "⌂", "District analysis": "▦", "Infrastructure": "✚",
-        "Workforce": "♧", "Accessibility": "⌖", "Service utilization": "⌁",
+        "Overview": "⌂", "India map": "⌖", "District analysis": "▦", "Infrastructure": "✚",
+        "Workforce": "♧", "Accessibility": "⌕", "Service utilization": "⌁",
         "Machine learning": "◇", "Sources & methodology": "≡",
     }
     page = st.sidebar.radio("Sections", pages, format_func=lambda value: f"{icons[value]}   {value}", label_visibility="collapsed")
@@ -774,6 +1074,8 @@ def main() -> None:
     try:
         if page == "Overview":
             overview(hmis)
+        elif page == "India map":
+            india_map()
         elif page == "District analysis":
             district_analysis(hmis)
         elif page == "Infrastructure":
