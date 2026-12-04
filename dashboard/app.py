@@ -10,7 +10,6 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parents[1]
 PROC = ROOT / "data" / "processed"
 REPORTS = ROOT / "reports"
-DARK_MODE = True
 
 st.set_page_config(
     page_title="HealthAccess Analytics",
@@ -19,123 +18,104 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-st.markdown(
-    """
-    <style>
-    .stApp { background: #f4f7fb; }
-    [data-testid="stHeader"] { background: rgba(244,247,251,0.9); }
-    .block-container { padding-top: 1.5rem; padding-bottom: 2.5rem; max-width: 1500px; }
-    [data-testid="stMetric"] { background: white; border: 1px solid #e4eaf1; padding: 1rem; border-radius: 12px; }
-    .hero { background: linear-gradient(115deg,#12304a,#1e6474); color: white; padding: 1.5rem 1.8rem; border-radius: 16px; margin-bottom: 1rem; }
-    .hero h1 { margin: 0; font-size: 2rem; color: white; }
-    .hero p { margin: .45rem 0 0 0; color: #d8e8ec; }
-    .note { background: #fff7e6; border-left: 4px solid #e3a52b; padding: .8rem 1rem; border-radius: 8px; }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
-
-
-px.defaults.template = "plotly_dark"
-px.defaults.color_discrete_sequence = ["#4ecf9d", "#e8a13d", "#7cc7e8", "#d9b8ff", "#ff8f7a"]
+# \u2500\u2500 Global theme (single light "porcelain & spruce" palette) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+px.defaults.template = "plotly_white"
+px.defaults.color_discrete_sequence = ["#0f7b5e", "#d48806", "#1a6db5", "#7a3faa", "#c0392b"]
 
 st.markdown(
     """
     <style>
-    :root { color-scheme: dark; }
-    .stApp { background: radial-gradient(ellipse at 75% -15%, #123954 0%, #091b2b 38%, #06121e 78%); color: #e8f2fa; }
-    [data-testid="stHeader"] { background: rgba(5,17,29,.9); }
-    .block-container { padding-top: .8rem; padding-bottom: 2.5rem; max-width: 1600px; }
-    [data-testid="stSidebar"] { background: linear-gradient(180deg,#0c1d2d 0%,#081523 100%); border-right: 1px solid #17354a; }
-    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p { color: #a9bfd0; }
-    [data-testid="stSidebar"] [role="radiogroup"] label { border-radius: 10px; padding: .36rem .55rem; transition: background .2s ease, color .2s ease; }
-    [data-testid="stSidebar"] [role="radiogroup"] label:hover { background: #123347; color: #fff; }
-    [data-testid="stMetric"] { background: linear-gradient(145deg,rgba(17,53,73,.92),rgba(10,31,47,.96)); border: 1px solid #1b6171; padding: 1rem; border-radius: 14px; box-shadow: 0 8px 26px rgba(0,0,0,.16); }
-    [data-testid="stMetricLabel"] { color: #afc7d8; }
-    [data-testid="stMetricValue"] { color: #f4fbff; }
-    [data-testid="stPlotlyChart"] { background: rgba(10,29,45,.74); border: 1px solid #1c435a; border-radius: 14px; padding: .25rem; }
-    [data-testid="stDataFrame"] { border: 1px solid #1c435a; border-radius: 12px; overflow: hidden; }
-    h1, h2, h3 { color: #edf7ff !important; letter-spacing: -.025em; }
-    [data-testid="stCaptionContainer"] { color: #9db4c6; }
-    .brandbar { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.8rem 1.15rem; margin:0 0 1.15rem; border:1px solid #1c5668; border-radius:16px; background:linear-gradient(105deg,rgba(8,30,48,.97),rgba(11,54,72,.92)); box-shadow:0 10px 32px rgba(0,0,0,.22); }
-    .brand-lockup { display:flex; align-items:center; gap:.8rem; min-width:0; }
-    .brand-heart { position:relative; display:inline-flex; width:2.65rem; height:2.65rem; flex:0 0 2.65rem; align-items:center; justify-content:center; font-size:2.3rem; line-height:1; filter:drop-shadow(0 0 8px rgba(255,64,91,.35)); }
-    .brand-heart b { position:absolute; left:50%; top:48%; transform:translate(-50%,-50%); color:white; font:bold 1rem/1 Arial,sans-serif; text-shadow:0 1px 2px #ad1831; }
-    .brand-title { display:flex; align-items:baseline; gap:.48rem; flex-wrap:wrap; font-size:clamp(1.3rem,2.6vw,2rem); font-weight:800; letter-spacing:-.04em; color:#f6fbff; }
-    .brand-access { display:inline-flex; color:#23d6c5; }
-    .brand-access span { display:inline-block; opacity:0; transform:translateY(8px); animation:accessReveal 3.9s ease-in-out infinite; animation-delay:calc(var(--i) * .13s); }
-    @keyframes accessReveal { 0% { opacity:0; transform:translateY(8px); } 8%,20%,100% { opacity:1; transform:translateY(0); } }
-    .brand-analytics { color:#32d2a3; }
-    .brand-subtitle { margin-top:.1rem; color:#a9c1d1; font-size:.83rem; }
-    .brand-location { flex:0 0 auto; color:#d9f8f1; background:#123d4b; border:1px solid #236476; border-radius:999px; padding:.48rem .78rem; font-size:.82rem; }
-    .hero { background:linear-gradient(115deg,rgba(11,47,67,.96),rgba(12,74,79,.82)); color:white; padding:1.35rem 1.55rem; border:1px solid #247a7c; border-radius:16px; margin-bottom:1rem; box-shadow:0 12px 30px rgba(0,0,0,.18); }
-    .hero h1 { margin:0; font-size:2rem; color:white; }
-    .hero p { margin:.45rem 0 0 0; color:#d0e8ed; }
-    .note { background:#302b1c; color:#fff0c8; border:1px solid #8b7134; border-left:4px solid #e3b64f; padding:.8rem 1rem; border-radius:10px; }
-    .developer-credit { position:fixed; bottom:1.1rem; left:1rem; width:calc(var(--sidebar-width, 21rem) - 2rem); padding:.85rem 1rem; border:1px solid #1d4d60; border-radius:12px; background:rgba(8,26,40,.96); color:#98afbf; font-size:.8rem; z-index:999; box-shadow:0 8px 22px rgba(0,0,0,.24); }
-    .developer-credit strong { color:#30e1b0; letter-spacing:.12em; text-shadow:0 0 12px rgba(48,225,176,.34); }
-    /* === HealthAccess clinical theme (teal ink / ivory / amber) === */
+    /* === Root tokens === */
     :root {
-      --ha-bg:#0b2226; --ha-bg2:#0e2a2f; --ha-panel:#103135; --ha-panel2:#143a3f;
-      --ha-border:#1e545c; --ha-text:#f2efe4; --ha-muted:#a5c4c3; --ha-subtle:#7fa5a4;
-      --ha-accent:#e8a13d; --ha-green:#4ecf9d; --ha-blue:#7cc7e8;
+      --bg:#fbfdfc; --bg-soft:#f4f8f6; --panel:#ffffff; --panel-soft:#edf3f0;
+      --border:#d5e1dc; --border-strong:#b8c9c2; --text:#1b2a25; --muted:#5a766d; --subtle:#8fa99e;
+      --accent:#d48806; --accent-soft:#fff4e1; --green:#0f7b5e; --green-soft:#e6f4ed;
+      --blue:#1a6db5; --blue-soft:#e8f1fa; --red:#c0392b; --red-soft:#fdeaea;
+      --shadow:0 2px 8px rgba(27,42,37,.06), 0 8px 24px rgba(27,42,37,.05);
+      --shadow-strong:0 4px 16px rgba(27,42,37,.08), 0 16px 40px rgba(27,42,37,.07);
+      --radius:14px; --radius-sm:10px;
     }
-    .stApp { background:radial-gradient(ellipse at 20% -10%, #14393f 0%, var(--ha-bg) 42%, #081a1e 100%) !important; color:var(--ha-text) !important; }
-    [data-testid="stHeader"] { background:rgba(8,26,30,.92) !important; }
-    .block-container { padding-top:.9rem; padding-bottom:2.6rem; max-width:1600px; }
-    [data-testid="stSidebar"] { background:linear-gradient(180deg,#0d2a2e 0%,#091e23 100%) !important; border-right:1px solid var(--ha-border) !important; }
-    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p { color:var(--ha-muted) !important; }
-    [data-testid="stSidebar"] [role="radiogroup"] { gap:.3rem; }
-    [data-testid="stSidebar"] [role="radiogroup"] label { min-height:2.45rem; border:1px solid transparent; border-radius:9px; padding:.42rem .7rem; margin:.12rem 0; color:var(--ha-muted) !important; transition:background .18s ease, color .18s ease, border-color .18s ease; }
-    [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) { background:rgba(232,161,61,.13) !important; border-color:var(--ha-accent) !important; color:var(--ha-text) !important; box-shadow:inset 3px 0 var(--ha-accent) !important; }
-    [data-testid="stSidebar"] [role="radiogroup"] label:hover { background:var(--ha-panel) !important; border-color:var(--ha-border) !important; color:var(--ha-text) !important; }
-    [data-testid="stMetric"] { background:linear-gradient(150deg,var(--ha-panel),var(--ha-panel2)) !important; border:1px solid var(--ha-border) !important; border-radius:13px !important; box-shadow:0 8px 24px rgba(0,0,0,.22) !important; }
-    [data-testid="stMetricLabel"] { color:var(--ha-subtle) !important; }
-    [data-testid="stMetricValue"] { color:var(--ha-text) !important; }
-    [data-testid="stMetricDelta"] { color:var(--ha-green) !important; }
-    [data-testid="stPlotlyChart"], [data-testid="stDataFrame"] { background:var(--ha-bg2) !important; border:1px solid var(--ha-border) !important; border-radius:13px !important; }
-    [data-testid="stCaptionContainer"], [data-testid="stWidgetLabel"] { color:var(--ha-subtle) !important; }
-    [data-baseweb="select"] > div, [data-baseweb="input"] > div { background:var(--ha-panel) !important; border-color:var(--ha-border) !important; color:var(--ha-text) !important; }
-    [data-baseweb="popover"] [role="listbox"] { background:var(--ha-panel) !important; }
-    h1, h2, h3, h4 { color:var(--ha-text) !important; }
-    /* Brand bar */
-    .brandbar { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem 1.3rem; margin:0 0 1.15rem; border:1px solid var(--ha-border); border-radius:16px; background:linear-gradient(110deg,#0d2b30 0%,#11414a 70%,#155058 100%); box-shadow:0 10px 30px rgba(0,0,0,.28); }
-    .brand-lockup { display:flex; align-items:center; gap:.85rem; min-width:0; }
-    .brand-heart { position:relative; display:inline-flex; width:2.7rem; height:2.7rem; flex:0 0 2.7rem; align-items:center; justify-content:center; font-size:2.35rem; line-height:1; filter:drop-shadow(0 0 9px rgba(255,64,91,.4)); }
-    .brand-heart b { position:absolute; left:50%; top:48%; transform:translate(-50%,-50%); color:white; font:bold 1rem/1 Arial,sans-serif; text-shadow:0 1px 2px #ad1831; }
-    .brand-title { display:flex; align-items:baseline; gap:.5rem; flex-wrap:wrap; font-size:clamp(1.35rem,2.6vw,2.05rem); font-weight:800; letter-spacing:-.035em; color:var(--ha-text); }
-    .brand-access { display:inline-flex; color:var(--ha-green); position:relative; }
-    .brand-access span { display:inline-block; opacity:0; transform:translateY(9px); animation:accessReveal 4.6s cubic-bezier(.22,.8,.3,1) infinite; animation-delay:calc(var(--i) * .14s); }
-    @keyframes accessReveal { 0% { opacity:0; transform:translateY(9px); } 9%,42%,100% { opacity:1; transform:translateY(0); } }
-    .brand-access::after { content:""; position:absolute; left:0; bottom:-4px; height:2px; width:100%; border-radius:2px; background:linear-gradient(90deg,transparent,var(--ha-green),transparent); background-size:220% 100%; animation:accessSweep 4.6s ease-in-out infinite; }
+    /* === Base === */
+    .stApp { background:var(--bg) !important; color:var(--text) !important; }
+    [data-testid="stHeader"] { background:rgba(251,253,252,.92) !important; backdrop-filter:saturate(1.5) blur(8px); }
+    .block-container { padding-top:1.1rem; padding-bottom:2.8rem; max-width:1480px; }
+    [data-testid="stSidebar"] { background:linear-gradient(180deg,var(--panel) 0%,var(--bg-soft) 100%) !important; border-right:1px solid var(--border) !important; }
+    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p { color:var(--muted) !important; }
+    [data-testid="stSidebar"] [role="radiogroup"] { gap:.25rem; }
+    [data-testid="stSidebar"] [role="radiogroup"] label { min-height:2.5rem; border:1px solid transparent; border-radius:11px; padding:.45rem .85rem; margin:.08rem 0; color:var(--muted) !important; font-weight:500; transition:background .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease; }
+    [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) { background:var(--green-soft) !important; border-color:var(--green) !important; color:var(--text) !important; box-shadow:inset 3px 0 var(--green) !important; }
+    [data-testid="stSidebar"] [role="radiogroup"] label:hover { background:var(--panel-soft) !important; border-color:var(--border-strong) !important; color:var(--text) !important; }
+    [data-testid="stMetric"] { background:var(--panel) !important; border:1px solid var(--border) !important; border-radius:var(--radius) !important; box-shadow:var(--shadow) !important; padding:1.05rem 1.15rem !important; }
+    [data-testid="stMetricLabel"] { color:var(--muted) !important; font-weight:500; font-size:.85rem !important; }
+    [data-testid="stMetricValue"] { color:var(--text) !important; font-weight:700; font-size:2rem !important; line-height:1.15; }
+    [data-testid="stMetricDelta"] { color:var(--green) !important; font-weight:600; }
+    [data-testid="stPlotlyChart"], [data-testid="stDataFrame"] { background:var(--panel) !important; border:1px solid var(--border) !important; border-radius:var(--radius) !important; box-shadow:var(--shadow) !important; }
+    [data-testid="stCaptionContainer"], [data-testid="stWidgetLabel"] { color:var(--subtle) !important; }
+    [data-baseweb="select"] > div, [data-baseweb="input"] > div, [data-baseweb="textarea"] > div { background:var(--panel) !important; border:1px solid var(--border) !important; border-radius:var(--radius-sm) !important; color:var(--text) !important; }
+    [data-baseweb="popover"] [role="listbox"] { background:var(--panel) !important; border:1px solid var(--border) !important; }
+    [data-baseweb="popover"] [role="option"]:hover { background:var(--green-soft) !important; }
+    h1, h2, h3, h4 { color:var(--text) !important; font-weight:700; letter-spacing:-.02em; }
+    h1 { font-size:clamp(1.8rem,3.2vw,2.4rem); }
+    h2 { font-size:clamp(1.4rem,2.4vw,1.75rem); }
+    h3 { font-size:clamp(1.15rem,2vw,1.35rem); }
+    .stMarkdown p, .stMarkdown li { color:var(--muted); line-height:1.65; }
+    .stMarkdown strong { color:var(--text); }
+    .stExpander { border:1px solid var(--border) !important; border-radius:var(--radius) !important; background:var(--panel) !important; box-shadow:var(--shadow) !important; }
+    .stExpander summary { color:var(--text) !important; font-weight:600; }
+    .stButton > button { background:var(--green) !important; color:white !important; border:none !important; border-radius:var(--radius-sm) !important; padding:.55rem 1.2rem !important; font-weight:600; transition:background .15s ease, box-shadow .15s ease; }
+    .stButton > button:hover { background:#0c634c !important; box-shadow:var(--shadow-strong) !important; }
+    .stDownloadButton > button { background:var(--panel) !important; color:var(--text) !important; border:1px solid var(--border) !important; }
+    .stDownloadButton > button:hover { border-color:var(--green) !important; color:var(--green) !important; }
+    /* === Brand bar === */
+    .brandbar { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1.05rem 1.4rem; margin:0 0 1.25rem; border:1px solid var(--border); border-radius:var(--radius); background:linear-gradient(120deg,var(--panel) 0%,var(--bg-soft) 100%); box-shadow:var(--shadow); position:relative; overflow:hidden; }
+    .brandbar::before { content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:linear-gradient(180deg,var(--green),var(--accent)); }
+    .brand-lockup { display:flex; align-items:center; gap:.9rem; min-width:0; }
+    .brand-heart { position:relative; display:inline-flex; width:2.9rem; height:2.9rem; flex:0 0 2.9rem; align-items:center; justify-content:center; font-size:2.4rem; line-height:1; filter:drop-shadow(0 2px 6px rgba(192,57,43,.25)); }
+    .brand-heart b { position:absolute; left:50%; top:48%; transform:translate(-50%,-50%); color:white; font:bold 1rem/1 Arial,sans-serif; text-shadow:0 1px 2px #a02b1f; }
+    .brand-title { display:flex; align-items:baseline; gap:.55rem; flex-wrap:wrap; font-size:clamp(1.4rem,2.8vw,2.15rem); font-weight:800; letter-spacing:-.03em; color:var(--text); }
+    .brand-access { display:inline-flex; color:var(--green); position:relative; }
+    .brand-access span { display:inline-block; opacity:0; transform:translateY(10px); animation:accessReveal 5.2s cubic-bezier(.16,.82,.3,1) infinite; animation-delay:calc(var(--i) * .15s); }
+    @keyframes accessReveal { 0% { opacity:0; transform:translateY(10px); } 8%,45%,100% { opacity:1; transform:translateY(0); } }
+    .brand-access::after { content:""; position:absolute; left:0; bottom:-6px; height:2.5px; width:100%; border-radius:2px; background:linear-gradient(90deg,transparent,var(--green),transparent); background-size:220% 100%; animation:accessSweep 5.2s ease-in-out infinite; }
     @keyframes accessSweep { 0%,5% { background-position:120% 0; } 30%,55% { background-position:-20% 0; } 100% { background-position:-20% 0; } }
-    .brand-analytics { color:var(--ha-accent); }
-    .brand-subtitle { margin-top:.12rem; color:var(--ha-muted); font-size:.84rem; }
-    .brand-location { flex:0 0 auto; color:var(--ha-text); background:rgba(232,161,61,.1); border:1px solid var(--ha-border); border-radius:999px; padding:.48rem .85rem; font-size:.82rem; }
-    /* Section dossiers */
-    .dossier { display:flex; align-items:baseline; gap:.7rem; margin:1.4rem 0 .2rem; border-bottom:1px solid var(--ha-border); padding-bottom:.5rem; }
-    .dossier-no { color:var(--ha-accent); font-weight:800; font-size:.95rem; letter-spacing:.06em; }
-    .dossier-title { color:var(--ha-text); font-weight:750; font-size:1.32rem; letter-spacing:-.02em; }
-    /* Cards, hero, notes */
-    .visual-card { border:1px solid var(--ha-border); border-radius:13px; background:linear-gradient(160deg,var(--ha-panel),var(--ha-bg2)); padding:.75rem .8rem .25rem; }
-    .visual-card-title { color:var(--ha-text); font-weight:700; font-size:1rem; padding:.25rem .3rem .1rem; }
-    .visual-card-caption { color:var(--ha-subtle); font-size:.78rem; padding:.1rem .3rem .4rem; }
-    .hero { background:linear-gradient(115deg,rgba(13,43,48,.96),rgba(17,65,74,.85)); color:var(--ha-text); padding:1.35rem 1.55rem; border:1px solid var(--ha-border); border-radius:16px; margin-bottom:1rem; box-shadow:0 12px 30px rgba(0,0,0,.2); }
-    .hero h1 { margin:0; font-size:2rem; color:var(--ha-text) !important; }
-    .hero p { margin:.45rem 0 0 0; color:var(--ha-muted); }
-    .note { background:rgba(232,161,61,.08); color:var(--ha-text); border:1px solid var(--ha-border); border-left:4px solid var(--ha-accent); padding:.8rem 1rem; border-radius:10px; }
-    /* Sidebar brand + credit */
-    .sidebar-brand { display:flex; align-items:center; gap:.7rem; padding:.85rem .8rem; margin:.4rem 0 1rem; border:1px solid var(--ha-border); border-radius:12px; background:linear-gradient(140deg,#103135,#0d2a2e); }
-    .sidebar-brand .mark { font-size:1.8rem; line-height:1; }
-    .sidebar-brand strong { color:var(--ha-text); font-size:1rem; }
-    .sidebar-brand small { display:block; color:var(--ha-subtle); margin-top:.12rem; }
-    .nav-eyebrow { color:var(--ha-subtle); font-size:.68rem; font-weight:700; letter-spacing:.12em; padding:.55rem .75rem .25rem; }
-    .developer-credit { position:fixed; bottom:1.1rem; left:1rem; width:calc(var(--sidebar-width, 21rem) - 2rem); padding:.9rem 1rem; border:1px solid var(--ha-border); border-radius:12px; background:linear-gradient(150deg,#103135,#0b2226); color:var(--ha-muted); font-size:.8rem; z-index:999; box-shadow:0 8px 22px rgba(0,0,0,.26); }
-    .developer-credit strong { color:var(--ha-accent); letter-spacing:.12em; }
-    @media (max-width:700px) { .brandbar { align-items:flex-start; padding:.75rem; } .brand-location { display:none; } .brand-heart { width:2.1rem;height:2.1rem;flex-basis:2.1rem;font-size:1.9rem; } }
-    @media (prefers-reduced-motion:reduce) { .brand-access span, .brand-access::after { animation:none; opacity:1; transform:none; background-position:50% 0; } * { scroll-behavior:auto !important; } }
-    @media (max-width:700px) { .brandbar { align-items:flex-start; padding:.7rem; } .brand-location { display:none; } .brand-heart { width:2.1rem;height:2.1rem;flex-basis:2.1rem;font-size:1.9rem; } }
-    @media (prefers-reduced-motion:reduce) { .brand-access span { animation:none; opacity:1; transform:none; } * { scroll-behavior:auto !important; } }
+    @media (prefers-reduced-motion:reduce) { .brand-access span, .brand-access::after { animation:none; opacity:1; transform:none; background-position:50% 0; } }
+    .brand-analytics { color:var(--accent); }
+    .brand-subtitle { margin-top:.1rem; color:var(--muted); font-size:.85rem; font-weight:400; }
+    .brand-location { flex:0 0 auto; color:var(--text); background:var(--accent-soft); border:1px solid var(--border-strong); border-radius:999px; padding:.5rem .9rem; font-size:.8rem; font-weight:500; }
+    /* === Section dossiers === */
+    .dossier { display:flex; align-items:baseline; gap:.8rem; margin:1.6rem 0 .3rem; padding-bottom:.6rem; border-bottom:2px solid var(--border); }
+    .dossier-no { color:var(--accent); font-weight:800; font-size:.9rem; letter-spacing:.08em; text-transform:uppercase; }
+    .dossier-title { color:var(--text); font-weight:750; font-size:1.4rem; letter-spacing:-.015em; }
+    /* === Visual cards === */
+    .visual-card { border:1px solid var(--border); border-radius:var(--radius); background:var(--panel); padding:.9rem 1rem .35rem; box-shadow:var(--shadow); }
+    .visual-card-title { color:var(--text); font-weight:700; font-size:1.02rem; padding:.2rem .25rem .1rem; }
+    .visual-card-caption { color:var(--subtle); font-size:.8rem; padding:.05rem .25rem .45rem; line-height:1.4; }
+    /* === Hero === */
+    .hero { background:linear-gradient(125deg,var(--green-soft) 0%,var(--blue-soft) 100%); color:var(--text); padding:1.5rem 1.8rem; border:1px solid var(--border-strong); border-radius:var(--radius); margin-bottom:1.1rem; box-shadow:var(--shadow-strong); position:relative; overflow:hidden; }
+    .hero::before { content:""; position:absolute; right:-60px; top:-60px; width:180px; height:180px; border-radius:50%; background:radial-gradient(circle,rgba(15,123,94,.12),transparent 70%); pointer-events:none; }
+    .hero h1 { margin:0; font-size:2.1rem; color:var(--text) !important; }
+    .hero p { margin:.55rem 0 0 0; color:var(--muted); font-size:1.02rem; max-width:72ch; }
+    /* === Notes === */
+    .note { background:var(--accent-soft); color:var(--text); border:1px solid var(--border-strong); border-left:4px solid var(--accent); padding:.9rem 1.1rem; border-radius:var(--radius-sm); }
+    .note strong { color:var(--text); }
+    /* === Sidebar brand + credit === */
+    .sidebar-brand { display:flex; align-items:center; gap:.8rem; padding:.9rem .9rem; margin:.5rem 0 1.1rem; border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--panel); box-shadow:var(--shadow); }
+    .sidebar-brand .mark { font-size:2rem; line-height:1; }
+    .sidebar-brand strong { color:var(--text); font-size:1.05rem; }
+    .sidebar-brand small { display:block; color:var(--subtle); margin-top:.1rem; font-size:.75rem; }
+    .nav-eyebrow { color:var(--subtle); font-size:.65rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; padding:.6rem .9rem .25rem; }
+    .developer-credit { position:fixed; bottom:1.2rem; left:1.2rem; width:calc(var(--sidebar-width, 21rem) - 2.4rem); padding:.95rem 1.1rem; border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--panel); color:var(--muted); font-size:.8rem; font-weight:500; z-index:999; box-shadow:var(--shadow-strong); }
+    .developer-credit strong { color:var(--green); letter-spacing:.1em; }
+    /* === Metric grid polish === */
+    [data-testid="stHorizontalBlock"] > div[data-testid="stMetric"] { transition:transform .15s ease, box-shadow .15s ease; }
+    [data-testid="stHorizontalBlock"] > div[data-testid="stMetric"]:hover { transform:translateY(-2px); box-shadow:var(--shadow-strong) !important; }
+    /* === Scrollbar === */
+    ::-webkit-scrollbar { width:8px; height:8px; }
+    ::-webkit-scrollbar-track { background:transparent; }
+    ::-webkit-scrollbar-thumb { background:var(--border-strong); border-radius:4px; }
+    ::-webkit-scrollbar-thumb:hover { background:var(--muted); }
+    @media (max-width:768px) { .brandbar { flex-wrap:wrap; padding:.9rem; } .brand-location { order:3; width:100%; margin-top:.6rem; } .dossier-title { font-size:1.2rem; } .hero { padding:1.2rem 1.3rem; } .hero h1 { font-size:1.65rem; } .developer-credit { left:.8rem; right:.8rem; width:auto; bottom:.8rem; } }
+    @media (max-width:700px) { .brand-heart { width:2.3rem;height:2.3rem;flex-basis:2.3rem;font-size:1.95rem; } }
     </style>
     """,
     unsafe_allow_html=True,
@@ -149,56 +129,6 @@ def brand_header() -> None:
         f'<div><div class="brand-title"><span>HEALTH</span><span class="brand-access">{access}</span><span class="brand-analytics">ANALYTICS</span></div>'
         '<div class="brand-subtitle">Government Healthcare Infrastructure &amp; Service Gap Analysis</div></div></div>'
         '<div class="brand-location">⌖ &nbsp;Tamil Nadu, India</div></div>',
-        unsafe_allow_html=True,
-    )
-
-
-def apply_theme(dark_mode: bool) -> None:
-    global DARK_MODE
-    DARK_MODE = dark_mode
-    px.defaults.template = "plotly_dark" if dark_mode else "plotly_white"
-    px.defaults.color_discrete_sequence = (
-        ["#4ecf9d", "#e8a13d", "#7cc7e8", "#d9b8ff", "#ff8f7a"]
-        if dark_mode else ["#127a52", "#b06f14", "#2b7ba8", "#7d4bb5", "#c2492f"]
-    )
-    colors = {
-        "bg": "#0b2226", "surface": "#103135", "surface2": "#143a3f", "border": "#1e545c",
-        "text": "#f2efe4", "muted": "#a5c4c3", "subtle": "#7fa5a4", "accent": "#e8a13d",
-        "green": "#4ecf9d", "note": "#2a2416", "note_text": "#f4dfae",
-    } if dark_mode else {
-        "bg": "#f5f8f7", "surface": "#ffffff", "surface2": "#e6efed", "border": "#c3d6d2",
-        "text": "#122a2d", "muted": "#3d5a58", "subtle": "#54716e", "accent": "#b06f14",
-        "green": "#127a52", "note": "#fdf3dd", "note_text": "#6a4a08",
-    }
-    st.markdown(
-        f"""<style>
-        .stApp {{ background:{colors['bg']} !important; color:{colors['text']} !important; }}
-        [data-testid="stHeader"] {{ background:{colors['bg']} !important; }}
-        [data-testid="stSidebar"] {{ background:{colors['bg']} !important; border-color:{colors['border']} !important; }}
-        .stApp p, .stApp li, .stApp label, .stApp [data-testid="stMarkdownContainer"] {{ color:{colors['muted']}; }}
-        .stApp h1, .stApp h2, .stApp h3, .stApp h4 {{ color:{colors['text']} !important; }}
-        [data-testid="stCaptionContainer"], [data-testid="stWidgetLabel"] {{ color:{colors['muted']} !important; }}
-        [data-testid="stMetric"] {{ background:{colors['surface']} !important; border-color:{colors['border']} !important; }}
-        [data-testid="stMetricLabel"] {{ color:{colors['muted']} !important; }}
-        [data-testid="stMetricValue"] {{ color:{colors['text']} !important; }}
-        [data-testid="stPlotlyChart"], [data-testid="stDataFrame"] {{ background:{colors['bg']} !important; border-color:{colors['border']} !important; }}
-        [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {{ color:{colors['muted']} !important; }}
-        [data-testid="stSidebar"] [role="radiogroup"] label {{ color:{colors['muted']} !important; }}
-        [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {{ background:{colors['surface2']} !important; border-color:{colors['accent']} !important; color:{colors['text']} !important; box-shadow:inset 3px 0 {colors['accent']} !important; }}
-        [data-testid="stSidebar"] [role="radiogroup"] label:hover {{ background:{colors['surface2']} !important; color:{colors['text']} !important; }}
-        [data-baseweb="select"] > div, [data-baseweb="input"] > div, [data-baseweb="textarea"] > div {{ background:{colors['surface']} !important; border-color:{colors['border']} !important; color:{colors['text']} !important; }}
-        [data-baseweb="select"] *, [data-baseweb="input"] input {{ color:{colors['text']} !important; }}
-        .brandbar, .sidebar-brand, .developer-credit {{ background:{colors['surface']} !important; border-color:{colors['border']} !important; color:{colors['muted']} !important; }}
-        .brand-title, .sidebar-brand strong {{ color:{colors['text']} !important; }}
-        .brand-subtitle, .sidebar-brand small {{ color:{colors['muted']} !important; }}
-        .brand-access, .developer-credit strong {{ color:{colors['green']} !important; }}
-        .brand-analytics {{ color:{colors['accent']} !important; }}
-        .brand-location {{ background:{colors['surface2']} !important; border-color:{colors['border']} !important; color:{colors['text']} !important; }}
-        .hero, .visual-card {{ background:{colors['surface']} !important; border-color:{colors['border']} !important; color:{colors['text']} !important; }}
-        .hero h1, .visual-card-title {{ color:{colors['text']} !important; }}
-        .hero p, .visual-card-caption {{ color:{colors['muted']} !important; }}
-        .note {{ background:{colors['note']} !important; border-color:{colors['border']} !important; color:{colors['note_text']} !important; }}
-        </style>""",
         unsafe_allow_html=True,
     )
 
@@ -237,18 +167,6 @@ def section_title(title: str, subtitle: str = "", number: str = "") -> None:
         st.subheader(title)
     if subtitle:
         st.caption(subtitle)
-
-
-INDIA_MAP_LANDSCAPE = {
-    "dark": {"land": "#14393f", "ocean": "#0b2226", "border": "#1e545c", "text": "#f2efe4",
-             "seq": ["#e8a13d", "#e07b39", "#c2492f"], "missing": "#5f8483"},
-    "light": {"land": "#dceae7", "ocean": "#f5f8f7", "border": "#9dbcb6", "text": "#122a2d",
-              "seq": ["#e0a63f", "#cf6a2c", "#a83a26"], "missing": "#9db4b0"},
-}
-
-
-def india_map_layout(dark: bool) -> dict:
-    return INDIA_MAP_LANDSCAPE["dark" if dark else "light"]
 
 
 def get_tn_facility_metrics() -> pd.DataFrame:
@@ -312,10 +230,10 @@ def district_indicator_points(hmis: pd.DataFrame, indicator: str) -> pd.DataFram
 
 
 def district_map_figure(points: pd.DataFrame, indicator: str):
-    dark = DARK_MODE
-    land = "#161b22" if dark else "#eaeef2"
-    ocean = "#0d1117" if dark else "#f6f8fa"
-    border = "#30363d" if dark else "#d0d7de"
+    # Single light theme
+    land = "#e8f3ef"
+    ocean = "#fbfdfc"
+    border = "#b8c9c2"
     fig = px.scatter_geo(
         points,
         lat="latitude",
@@ -323,13 +241,13 @@ def district_map_figure(points: pd.DataFrame, indicator: str):
         size="reported_count",
         color="reported_count",
         size_max=22,
-        color_continuous_scale=["#1f6feb", "#3fb950", "#a5d6ff"] if dark else ["#bfdbfe", "#2da44e", "#0969da"],
+        color_continuous_scale=["#e8f1fa", "#7ecdb8", "#0f7b5e"],
         hover_name="geography_standardized",
         hover_data={"reported_count": ":,.0f", "latitude": False, "longitude": False, "district_reference_name": False},
         labels={"reported_count": "Reported count"},
-        title=f"{indicator} ? FY 2019?20",
+        title=f"{indicator} — FY 2019–20",
     )
-    fig.update_traces(marker_line_color="#e6edf3", marker_line_width=0.8, opacity=0.9)
+    fig.update_traces(marker_line_color="rgba(27,42,37,.18)", marker_line_width=0.8, opacity=0.92)
     fig.update_geos(
         scope="asia", fitbounds="locations", visible=False,
         showland=True, landcolor=land, showocean=True, oceancolor=ocean,
@@ -421,8 +339,12 @@ def india_map_color_value(data: pd.DataFrame, metric: str) -> pd.Series:
 
 
 def india_state_map_figure(data: pd.DataFrame, metric: str):
-    dark = DARK_MODE
-    layout = india_map_layout(dark)
+    # Single light theme
+    land = "#e8f3ef"
+    ocean = "#fbfdfc"
+    border = "#b8c9c2"
+    missing_color = "#9db4b0"
+    seq = ["#fff4e1", "#f9d78a", "#d48806"]
     colored = data.copy()
     colored["color_value"] = india_map_color_value(colored, metric)
 
@@ -434,7 +356,7 @@ def india_state_map_figure(data: pd.DataFrame, metric: str):
         reported, lat="latitude", lon="longitude",
         color="color_value", size="color_value",
         size_max=26,
-        color_continuous_scale=layout["seq"],
+        color_continuous_scale=seq,
         hover_name="state_standardized",
         custom_data=["state_standardized", "ANM at Sub Center & PHC - March, 2018",
                      "Doctors at PHC - March, 2018", "Total Specialists at CHC - March, 2018",
@@ -443,12 +365,12 @@ def india_state_map_figure(data: pd.DataFrame, metric: str):
         labels={"color_value": metric},
     )
     fig.update_traces(
-        marker=dict(line=dict(width=1, color=layout["land"]), opacity=0.92,
+        marker=dict(line=dict(width=1, color=land), opacity=0.92,
                     sizemode="area", sizeref=0),
         selector={"type": "scattergeo"},
         hovertemplate=(
             "<b>%{customdata[0]}</b><br>"
-            "<span style='color:#e8a13d'>──────── analysts snapshot ────────</span><br>"
+            "<span style='color:#d48806'>──────── analysts snapshot ────────</span><br>"
             "ANMs (SC &amp; PHC), Mar 2018: %{customdata[1]:,.0f}<br>"
             "Doctors at PHC, Mar 2018: %{customdata[2]:,.0f}<br>"
             "Specialists at CHC, Mar 2018: %{customdata[3]:,.0f}<br>"
@@ -464,15 +386,15 @@ def india_state_map_figure(data: pd.DataFrame, metric: str):
             lat=missing["latitude"], lon=missing["longitude"], mode="markers",
             name="No value reported",
             customdata=missing[["state_standardized"]].to_numpy(),
-            marker=dict(size=9, color=layout["missing"], line=dict(width=1, color=layout["land"])),
+            marker=dict(size=9, color=missing_color, line=dict(width=1, color=land)),
             hovertemplate="%{customdata[0]}<br>This measure is not reported in the source<extra></extra>",
         ))
     fig.update_geos(
         scope="asia", fitbounds="locations", visible=False,
-        showland=True, landcolor=layout["land"], showocean=True, oceancolor=layout["ocean"],
-        showcountries=True, countrycolor=layout["border"],
-        showcoastlines=True, coastlinecolor=layout["border"],
-        bgcolor=layout["ocean"], projection_type="mercator",
+        showland=True, landcolor=land, showocean=True, oceancolor=ocean,
+        showcountries=True, countrycolor=border,
+        showcoastlines=True, coastlinecolor=border,
+        bgcolor=ocean, projection_type="mercator",
     )
     fig.update_layout(
         template="plotly_dark" if dark else "plotly_white",
@@ -562,7 +484,7 @@ def india_map() -> None:
         if not top.empty:
             fig = px.bar(top, x="value", y="state_standardized", orientation="h", text_auto=".2s",
                          labels={"value": chosen_label, "state_standardized": ""})
-            fig.update_traces(marker_color="#e8a13d" if DARK_MODE else "#b06f14",
+            fig.update_traces(marker_color="#d48806",
                               textposition="outside", cliponaxis=False)
             fig.update_layout(height=470, margin=dict(l=4, r=30, t=18, b=8), showlegend=False)
             st.plotly_chart(fig, width="stretch", theme=None, config={"displayModeBar": False})
@@ -814,27 +736,29 @@ def workforce_state_map_data(measure: str) -> pd.DataFrame:
 
 
 def state_workforce_map_figure(data: pd.DataFrame):
-    dark = DARK_MODE
-    border = "#30363d" if dark else "#d0d7de"
-    land = "#161b22" if dark else "#eaeef2"
-    ocean = "#0d1117" if dark else "#f6f8fa"
+    # Single light theme
+    land = "#e8f3ef"
+    ocean = "#fbfdfc"
+    border = "#b8c9c2"
+    missing_color = "#9db4b0"
+    missing_text = "#8fa99e"
     reported = data.loc[data["has_reported_value"]]
     missing = data.loc[~data["has_reported_value"]]
     fig = px.scatter_geo(
         reported, lat="latitude", lon="longitude", color="reported_count", size="marker_size", size_max=23,
-        color_continuous_scale=["#1f6feb", "#3fb950", "#a5d6ff"] if dark else ["#bfdbfe", "#2da44e", "#0969da"],
+        color_continuous_scale=["#e8f1fa", "#7ecdb8", "#0f7b5e"],
         hover_name="state_standardized", custom_data=["state_standardized"],
         hover_data={"reported_count": ":,.0f", "latitude": False, "longitude": False, "marker_size": False, "map_label": False, "has_reported_value": False, "state_reference_name": False},
         labels={"reported_count": "In-position staff"},
     )
-    fig.update_traces(mode="markers+text", text=reported["map_label"], textposition="top center", textfont=dict(size=9), marker_line_color=land, marker_line_width=1, selector={"type":"scattergeo"})
+    fig.update_traces(mode="markers+text", text=reported["map_label"], textposition="top center", textfont=dict(size=9, color="#1b2a25"), marker_line_color=land, marker_line_width=1, selector={"type":"scattergeo"})
     if not missing.empty:
         import plotly.graph_objects as go
         fig.add_trace(go.Scattergeo(
             lat=missing["latitude"], lon=missing["longitude"], mode="markers+text", text=missing["map_label"],
-            textposition="top center", textfont=dict(size=9, color="#8b949e" if dark else "#57606a"),
+            textposition="top center", textfont=dict(size=9, color=missing_text),
             customdata=missing[["state_standardized"]].to_numpy(), name="No value reported",
-            marker=dict(size=9, color="#8b949e" if dark else "#8c959f", line=dict(width=1, color=land)),
+            marker=dict(size=9, color=missing_color, line=dict(width=1, color=land)),
             hovertemplate="%{customdata[0]}<br>No value reported for this measure<extra></extra>",
         ))
     fig.update_geos(
@@ -843,10 +767,10 @@ def state_workforce_map_figure(data: pd.DataFrame):
         showcoastlines=True, coastlinecolor=border, bgcolor=ocean, projection_type="mercator",
     )
     fig.update_layout(
-        template="plotly_dark" if dark else "plotly_white", clickmode="event+select", height=510,
+        template="plotly_white", clickmode="event+select", height=510,
         margin=dict(l=0, r=0, t=16, b=0), paper_bgcolor=ocean, plot_bgcolor=ocean,
         coloraxis_colorbar=dict(title="Staff in<br>position", tickformat=",.0f", bgcolor=land, outlinecolor=border),
-        font=dict(color="#f0f6fc" if dark else "#1f2328"), legend=dict(orientation="h", yanchor="bottom", y=0.01, x=0.02),
+        font=dict(color="#1b2a25"), legend=dict(orientation="h", yanchor="bottom", y=0.01, x=0.02),
     )
     return fig
 
@@ -1052,8 +976,6 @@ def sources_methodology() -> None:
 
 
 def main() -> None:
-    dark_mode = st.sidebar.toggle("Dark theme", value=True, key="theme_dark_mode", help="Switch the dashboard text, cards, charts and maps between dark and light palettes.")
-    apply_theme(dark_mode)
     brand_header()
     st.sidebar.markdown('<div class="sidebar-brand"><span class="mark">❤️</span><div><strong>HealthAccess</strong><small>Analytics · Tamil Nadu</small></div></div>', unsafe_allow_html=True)
     st.sidebar.markdown('<div class="nav-eyebrow">PROJECT NAVIGATION</div>', unsafe_allow_html=True)
