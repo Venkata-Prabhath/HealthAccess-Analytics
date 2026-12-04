@@ -469,8 +469,8 @@ def india_map() -> None:
     )
     metric = next(col for col, label in INDIA_MAP_METRICS if label == chosen_label)
 
-    map_col, rank_col = st.columns([1.25, .9], gap="large")
-    with map_col:
+    # Map and analysis in a single column for better readability
+    with st.container():
         st.markdown(
             '<div class="visual-card"><div class="visual-card-title">State snapshot map</div>'
             '<div class="visual-card-caption">Hover a state for staff in position, vacancies, facility availability and rural coverage — gray means the source does not report that measure</div></div>',
@@ -478,7 +478,7 @@ def india_map() -> None:
         )
         st.plotly_chart(india_state_map_figure(data, metric), width="stretch", theme=None,
                         config={"displayModeBar": False})
-    with rank_col:
+
         st.markdown(
             '<div class="visual-card"><div class="visual-card-title">Leading states on this measure</div>'
             '<div class="visual-card-caption">Top 10 states by the selected reported value</div></div>',
@@ -492,7 +492,7 @@ def india_map() -> None:
                          labels={"value": chosen_label, "state_standardized": ""})
             fig.update_traces(marker_color="#d48806",
                               textposition="outside", cliponaxis=False)
-            fig.update_layout(height=470, margin=dict(l=4, r=30, t=18, b=8), showlegend=False)
+            fig.update_layout(height=470, margin=dict(l=100, r=30, t=18, b=8), showlegend=False)
             st.plotly_chart(fig, width="stretch", theme=None, config={"displayModeBar": False})
         else:
             st.info("No numeric values reported for this measure.")
@@ -514,6 +514,9 @@ def india_map() -> None:
         m4.metric("24x7 PHCs", fmt_pct(row.get("phc_24x7_availability_pct")),
                   help="PHCs reported functioning 24x7, as % of the source denominator.")
         st.markdown(f"**Analyst read — {state}:** {analysis_read(row, metric)}")
+
+    # Add a clear section break and caption
+    st.markdown("---")
     st.caption(
         "All values are historical reported counts from the March 2018 RHS family, not population-adjusted rates. "
         "Map points are state reference locations (Open Admin Data, CC BY 4.0), not facility sites or boundaries. "
@@ -639,10 +642,23 @@ def district_analysis(hmis: pd.DataFrame) -> None:
     c2.metric("Selected values present", f"{present} / {len(selected)}")
     st.caption("Period label: FY 2019–20, provisional April–September per source report header. Figures are not population-adjusted.")
     if selected["reported_count"].notna().any():
-        fig = px.bar(selected.dropna(subset=["reported_count"]), x="indicator", y="reported_count",
+        plot_df = selected.dropna(subset=["reported_count"]).copy()
+        # Shorten long indicator labels into "Indicator A", "Indicator B" with full names in hover/legend
+        plot_df["code"] = [f"Item {i+1}" for i in range(len(plot_df))]
+        plot_df["full_name"] = plot_df["indicator"]
+
+        fig = px.bar(plot_df, x="code", y="reported_count",
+                     hover_data={"full_name": True, "code": False},
                      title=f"Reported HMIS counts for {district}",
-                     labels={"indicator": "Indicator", "reported_count": "Reported count"})
+                     labels={"code": "Indicator", "reported_count": "Reported count", "full_name": "Full indicator name"})
+        fig.update_traces(marker_color="#0f7b5e")
+        fig.update_layout(xaxis_title="Indicator Code (see key below)")
         st.plotly_chart(fig, width="stretch", theme=None)
+
+        # Print readable key below chart
+        st.markdown("**Indicator Key:**")
+        key_items = [f"- **{row['code']}**: {row['full_name']}" for _, row in plot_df.iterrows()]
+        st.markdown("\n".join(key_items))
     with st.expander("Source values and reporting status"):
         st.dataframe(selected[["indicator", "reporting_period_raw", "value_raw", "value_parse_status", "source_file"]], width="stretch", hide_index=True)
     st.caption("The state aggregate and district sum may not reconcile. Do not infer district service adequacy from absolute counts.")
